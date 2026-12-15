@@ -1,0 +1,450 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ドイツ赴任｜持参品チェックリスト</title><style>
+
+:root{color-scheme:light;--ink:#172e3b;--muted:#60717d;--line:#dce4e8;--accent:#087f83;--accent-soft:#e3f2f2;--bg:#f4f7f8;--track:#e6edef;
+--t0:#257de0;--t1:#f47230;--t2:#00b894;--t3:#0e3d7e;--good:#0aac23;--good-ink:#1d6b34;--good-soft:#e9f6ec;--warn:#fbb315;--warn-ink:#7a5207;--warn-soft:#fff6e0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans",sans-serif}
+main{max-width:1120px;margin:auto;padding:18px 20px 60px}p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(23,46,59,.06)}
+.topin{max-width:1120px;margin:auto;padding:8px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tscope{font-size:12px;color:var(--muted);min-width:0;flex:1 1 160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tscope b{color:var(--ink);font-weight:700}
+.tmeter{display:flex;align-items:center;gap:8px;flex:1 1 210px;min-width:180px}.tmeter .lbl{font-size:12px;color:var(--muted);white-space:nowrap}
+.tmeter .bar{flex:1;margin:0}.tmeter .val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.toggle{border:1px solid #cbd6dc;background:white;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}.toggle:hover{border-color:var(--accent)}
+.toggle .chev{display:inline-block;transition:transform .2s}.toggle .chev{font-size:10px}
+.bar{height:8px;background:var(--track);border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .3s}
+.bar.conf span{background:var(--good)}
+/* header */
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-top:8px}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.3;margin:0 0 6px;letter-spacing:-.02em}.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--accent);font-weight:750;margin-bottom:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}.toolbar button{border:1px solid #cbd6dc;background:white;border-radius:8px;padding:7px 12px;font-size:14px}.toolbar button:hover{border-color:var(--accent)}
+#storage{font-size:12px;margin-top:4px}
+/* dashboard */
+.dash{margin:16px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.heroes{display:flex;flex-direction:column;gap:14px}.hero{display:flex;align-items:center;gap:14px}.hero .big{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2}.hero .big small{font-size:14px;color:var(--muted);font-weight:500}
+.ring{flex-shrink:0}.ring text{font:700 15px system-ui,sans-serif;fill:var(--ink)}
+.matrix{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
+.mh{font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:5px;padding:0 2px}.mh.row{padding-right:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.cell{border:1px solid var(--line);background:white;border-radius:8px;padding:8px;text-align:left;border-top:4px solid var(--c);min-width:0}
+.cell:hover{border-color:var(--c);border-top-color:var(--c)}.cell.active{background:var(--accent-soft);outline:2px solid var(--accent)}
+.cell .n{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}.cell .n small{font-size:11px;color:var(--muted);font-weight:500}.cell .bar{height:6px;margin-top:5px}.cell .bar span{background:var(--c)}
+.cell:disabled{border-style:dashed;border-top:4px dashed #cbd6dc;background:#f7f9fa;cursor:default;color:var(--muted);font-size:12px}
+.catbars{grid-column:1/-1}.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.catrow{display:grid;grid-template-columns:8.5em 1fr 4.2em;white-space:nowrap;align-items:center;gap:8px;border:0;background:none;padding:4px 2px;text-align:left;border-radius:6px;font-size:13px}.catrow:hover{background:var(--bg)}
+.catrow .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}.catrow.active{background:var(--accent-soft)}
+.notice{padding:10px 14px;border:1px solid #d9e3e7;background:white;border-radius:8px;margin:12px 0;color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink)}.legend span{display:flex;align-items:center;gap:4px}
+/* filters */
+.filters{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;display:grid;grid-template-columns:5.5em 1fr;gap:9px 10px;align-items:start}
+.fl{font-size:12px;font-weight:700;color:var(--muted);padding-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #cbd6dc;background:white;border-radius:999px;padding:4px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip:hover{border-color:var(--accent)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.chip .ct{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0;border:1px solid #cbd6dc;border-radius:8px;padding:7px 12px;background:white}
+.clear{border:1px solid #cbd6dc;background:white;border-radius:8px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.count{margin:6px 0}
+/* list */
+.catsec{margin-top:22px}.category{display:flex;align-items:center;gap:10px;margin:0 0 8px}.category h2{font-size:17px;margin:0}.category .muted{font-size:12px}
+.item{background:white;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:12px 14px;border-left:5px solid #d6dfe3}
+.item.complete{border-left-color:var(--good)}.item.partial{border-left-color:var(--accent)}
+.itemhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.itemname{font-size:16px;font-weight:700}.num{font-size:12px;color:var(--muted);margin-right:8px;font-weight:500;font-variant-numeric:tabular-nums}
+.qty{font-size:13px;color:var(--muted);font-weight:500}
+.side{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.ok{background:var(--good-soft);color:var(--good-ink)}.badge.warn{background:var(--warn-soft);color:var(--warn-ink)}.badge.prog{background:var(--bg);color:var(--muted)}
+.confirm{display:inline-flex;align-items:center;gap:5px;font-size:13px;border:1px solid #e9d7ae;background:var(--warn-soft);color:var(--warn-ink);border-radius:999px;padding:2px 10px 2px 6px;cursor:pointer;white-space:nowrap}
+.confirm.on{background:var(--good-soft);border-color:#b9dfc3;color:var(--good-ink)}
+.segs{display:flex;gap:2px;margin-top:8px}.segs i{flex:1;height:5px;border-radius:3px;background:var(--track)}.segs i.on{background:var(--c)}
+.note{font-size:12px;color:#5c4a2e;background:#fffaf0;border-left:3px solid var(--warn);padding:5px 9px;margin:8px 0;border-radius:0 6px 6px 0}
+.note.normal{background:#f6f8f9;color:var(--muted);border-color:#cfd9de}.note b{margin-right:6px}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.task{border:1px solid #e1e9ed;border-top:3px solid var(--c);border-radius:8px;padding:7px 10px;display:flex;flex-direction:column;gap:5px}
+.task.done{background:#f3faf5}
+.tasktop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tlabel{display:flex;align-items:center;gap:6px;font-size:13px}.tlabel .who{color:var(--muted)}
+.tq{font-size:16px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}.tq.unknown{color:#94621e;font-size:14px}
+.taskrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.prep{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);margin:0;cursor:pointer;flex-shrink:0}
+.task.done .prep{color:var(--good-ink);font-weight:700}
+.purchase{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.purchase input{border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:white;font-size:13px;min-width:9.5em}
+.purchase-print{display:none}
+.memo{border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;font-size:13px;margin-top:8px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.foot{margin-top:24px}.danger{color:#8f382e;border:1px solid #cbd6dc;background:white;border-radius:8px;padding:7px 12px;margin-top:10px}
+@media(max-width:780px){.dash{grid-template-columns:1fr}.catgrid{grid-template-columns:1fr}}
+@media(max-width:680px){main{padding:12px 12px 36px}.topin{padding:7px 12px;gap:6px 12px}.tscope{order:3;flex:1 1 0}.toggle{order:4;padding:4px 10px;font-size:12px}.tmeter{min-width:0;flex:1 1 calc(50% - 8px);gap:5px}.tscope{min-width:0}.tmeter .val{font-size:12px}
+.filters{grid-template-columns:minmax(0,1fr);gap:4px}.chips,.searchrow{min-width:0}.fl{padding-top:6px}.tasks{grid-template-columns:1fr}.matrix{gap:4px}.cell{padding:6px 5px}.cell .n{font-size:13px}.mh{font-size:11px}.mh .dot{display:none}}
+@media print{body{background:white}.topbar,.toolbar,.filters,#dashwrap,#storage,.foot,.memo,.purchase input,.count{display:none!important}.purchase-print{display:inline}
+main{max-width:none;padding:0}.item{padding:6px 8px;break-inside:avoid;margin:4px 0}.task{padding:3px 6px}.note{background:white}.category{break-after:avoid}}
+
+html{scroll-behavior:smooth}#list,#listtop{scroll-margin-top:72px}
+.collapse{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s ease,opacity .3s ease}.collapse>div{overflow:hidden;min-height:0}.collapse.closed{grid-template-rows:0fr;opacity:0}
+.item{transition:border-color .3s,background .3s}.task{transition:background .3s,border-color .3s}.segs i{transition:background .3s}
+.chip,.cell,.catrow,.seg button,.rc{transition:background .15s,color .15s,border-color .15s,transform .1s}.chip:active,.cell:active,.catrow:active,.seg button:active,.rc:active{transform:scale(.97)}
+.ring circle.fg{transition:stroke-dasharray .5s ease}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+.field{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.flabel{width:3.2em;flex-shrink:0}
+.field input[type=date],.field input.amt{border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:white;font-size:13px;color:var(--ink)}
+.field input[type=date]{width:9.6em}.field input.amt{width:7.5em;text-align:right;font-variant-numeric:tabular-nums}
+.recent{display:flex;gap:4px;flex-wrap:wrap}.rc{border:1px dashed #b9c7ce;background:white;border-radius:999px;padding:1px 8px;font-size:12px;color:var(--ink)}.rc:hover{border-color:var(--accent);border-style:solid}.rc[aria-pressed=true]{background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent)}
+.seg{display:inline-flex;border:1px solid #cbd6dc;border-radius:7px;overflow:hidden}.seg button{border:0;background:white;padding:2px 9px;font-size:13px;color:var(--muted)}.seg button+button{border-left:1px solid #cbd6dc}.seg button[aria-pressed=true]{background:var(--ink);color:white}
+.badge.money{background:#eef3fb;color:#1f4f8a}
+.task .taskrow{margin-bottom:1px}
+.spendbig{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2;margin-bottom:2px}
+.stack{display:flex;gap:2px;height:12px;margin:12px 0 8px;border-radius:6px;overflow:hidden;background:var(--track)}.stack i{display:block;height:100%;transition:flex-grow .4s ease;min-width:0}
+.spendlist{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;font-size:13px;align-items:center}.spendlist .v{text-align:right;font-variant-numeric:tabular-nums}
+.warnline{font-size:12px;color:var(--warn-ink);background:var(--warn-soft);border-radius:6px;padding:4px 8px;margin-top:8px}
+.tspend{font-weight:700;color:var(--ink);margin-left:10px;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(440px,calc(100vw - 24px));width:100%;color:var(--ink);box-shadow:0 20px 60px rgba(23,46,59,.25)}
+dialog[open]{animation:pop .2s ease}dialog::backdrop{background:rgba(23,46,59,.35);animation:fade .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}
+.dlg{padding:20px}.dlg h2{margin:0 0 12px;font-size:18px}.dlg .row{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}.dlg .row>span:first-child{width:7em;font-size:14px}
+.dlg input[type=number]{border:1px solid #cbd6dc;border-radius:8px;padding:6px 10px;width:8em;text-align:right;font-size:15px}
+.dlg .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}.dlg .actions button{border:1px solid #cbd6dc;background:white;border-radius:8px;padding:7px 14px}
+.dlg .actions .primary{background:var(--accent);border-color:var(--accent);color:white}
+.dlg .help{font-size:12px;color:var(--muted);margin-top:6px}.dlg ul{margin:6px 0 0;padding-left:1.2em;font-size:13px}
+@media(max-width:680px){.flabel{width:auto}}
+@media print{.recent,.seg,.field input{display:none!important}.amt-print{display:inline!important}}
+.amt-print{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ===== v6 ===== */
+.syncst{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap}.syncst i{width:8px;height:8px;border-radius:50%;background:#b9c7ce;display:inline-block}.syncst.on i{background:var(--good)}.syncst.on{color:var(--good-ink)}.syncst.err i{background:#dc3c3d}.syncst.err{color:#8f382e}
+@media(max-width:680px){.syncst{order:3}}
+.fpanel{background:white;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.fhead{display:flex;align-items:center;gap:10px;padding:10px 14px}.fhead h2{font-size:14px;margin:0;white-space:nowrap}.fsum{flex:1;min-width:0;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fpanel .filters{border:0;margin:0;border-radius:0;border-top:1px solid var(--line);padding:12px 14px}
+.ratewarn{grid-column:1/-1;font-size:12px;color:var(--warn-ink);background:var(--warn-soft);border-radius:6px;padding:4px 8px}
+.shopbtn{border:1px solid var(--accent);background:var(--accent);color:white;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;white-space:nowrap}
+body.shop .shopbtn{background:white;color:var(--accent)}
+/* item typography */
+.item{padding:14px 16px}
+.itemhead{flex-wrap:nowrap;align-items:flex-start}.ihl{min-width:0;flex:1}
+.itemname{font-size:19px;font-weight:750;line-height:1.35;letter-spacing:-.01em}.num{font-size:11px;font-weight:500;margin-right:6px;vertical-align:2px}
+.qtysum{font-size:13px;color:var(--muted);margin-top:2px}.qtysum b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.badges:empty{display:none}
+.note{font-size:12px;line-height:1.55}.note b{font-size:11px;display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;background:rgba(251,179,21,.18)}.note.normal b{background:#e8eef1}
+.confirm{font-size:13px;padding:6px 12px 6px 8px;min-height:40px;flex-shrink:0}.confirm input{width:22px;height:22px}
+/* task tile */
+.task{padding:10px 12px;gap:7px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tlabel{font-size:12px}.tlabel b{font-size:14px}
+.qin{display:flex;align-items:baseline;gap:4px}.qin input{width:4.6em;border:1px solid transparent;border-bottom:1px dashed #b9c7ce;background:transparent;font-size:21px;font-weight:750;text-align:right;padding:0 2px;font-variant-numeric:tabular-nums;color:var(--ink);border-radius:4px}
+.qin input:hover,.qin input:focus{border-color:#cbd6dc;background:white}.qin input::placeholder{color:#94621e;font-size:15px}.qin .u{font-size:13px;color:var(--muted)}
+.qdef{font-size:11px;color:var(--muted);text-align:right}.qdef button{border:0;background:none;color:var(--accent);font-size:11px;padding:0 0 0 6px;text-decoration:underline}
+.qin.changed input{color:var(--accent)}
+.field{justify-content:space-between;flex-wrap:nowrap;align-items:center}.flabel{font-size:11px;width:auto}
+.fr{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.yen{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:white;padding:0 0 0 7px;font-size:13px;color:var(--muted)}.yen input.amt{border:0;width:6.5em;padding:4px 6px}
+.convh{font-size:12px;color:#1f4f8a;font-variant-numeric:tabular-nums}
+.bigcheck{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 12px;border:1.5px solid #cbd6dc;border-radius:999px;background:white;font-size:14px;font-weight:700;cursor:pointer;align-self:flex-end;transition:background .2s,border-color .2s,color .2s}
+.bigcheck input{width:22px;height:22px}.task.done .bigcheck{background:var(--good-soft);border-color:#9fd3ac;color:var(--good-ink)}
+.task.done{background:#f6fbf7}
+/* category head */
+.category h2{font-size:20px;letter-spacing:-.01em}
+/* shop mode */
+body.shop #dashwrap,body.shop .notice,body.shop .foot,body.shop .toolbar,body.shop #headline,body.shop #storage,body.shop .statusrow,body.shop .tmeter.cm,body.shop #dashtoggle,body.shop .eyebrow{display:none!important}
+body.shop h1{font-size:20px}
+.shopcat{margin-top:18px}.shopcat h2{font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:700;letter-spacing:.05em;display:flex;justify-content:space-between}
+.srow{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 14px;margin:6px 0;transition:opacity .25s,background .25s}
+.sinfo{flex:1;min-width:0}.sname{font-size:17px;font-weight:700;line-height:1.35}.sbreak{font-size:12px;color:var(--muted);margin-top:1px}
+.sqty{font-size:19px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}.sqty small{font-size:12px;color:var(--muted);font-weight:500;margin-left:2px}.sqty.unknown{color:#94621e;font-size:15px}
+.sbtn{width:52px;height:52px;flex-shrink:0;border-radius:50%;border:2px solid #b9c7ce;background:white;font-size:24px;line-height:1;color:transparent;display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s,transform .1s}
+.sbtn:active{transform:scale(.94)}.sbtn[aria-pressed=true]{background:var(--good);border-color:var(--good);color:white}
+.srow.done{background:#f3f6f7}.srow.done .sname{text-decoration:line-through;color:var(--muted)}.srow.done .sqty{color:var(--muted)}
+details.sdone{margin-top:22px}details.sdone summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);padding:8px 2px}
+.shopempty{background:white;border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center;font-size:16px}
+@media(max-width:680px){.tmeter{order:1}.tscope{order:3}#dashtoggle{order:4}.shopbtn{order:5}body.shop .tmeter{flex-basis:100%}.itemname{font-size:18px}.fhead{padding:9px 12px}.shopbtn{padding:4px 10px;font-size:12px}.qin input{font-size:20px}}
+@media print{.bigcheck input,.qdef button{display:none}.fpanel{display:none!important}}
+</style></head><body>
+<div class="topbar"><div class="topin">
+<span class="syncst" id="syncst" role="status"><i></i><span>接続中…</span></span><div class="tscope" id="tscope"></div>
+<div class="tmeter" title="表示条件の範囲で、準備済の輸送割当の割合"><span class="lbl">準備</span><div class="bar"><span id="tprep"></span></div><span class="val" id="tprepv"></span></div>
+<div class="tmeter cm" title="表示条件の範囲で、条件確認済の要確認品の割合"><span class="lbl">確認</span><div class="bar conf"><span id="tconf"></span></div><span class="val" id="tconfv"></span></div>
+<button class="toggle" id="dashtoggle" aria-controls="dashwrap" aria-expanded="true"><span id="dashtxt">進捗を閉じる</span> <span class="chev" id="dashchev" aria-hidden="true">▲</span></button>
+<button class="shopbtn" id="shopbtn" aria-pressed="false">🛒 買い出しモード</button>
+</div></div>
+<main>
+<header><div><div class="eyebrow">GERMANY RELOCATION · 2027</div><h1 id="title">ドイツ赴任｜持参品チェックリスト</h1><p class="muted" id="headline"></p><div id="storage" role="status" class="muted"></div></div>
+<div class="toolbar"><button id="settings">⚙ 為替レート</button><button id="backup">エクスポート</button><button id="restore">インポート</button><button onclick="window.print()">印刷</button><input id="file" type="file" accept="application/json,.json" hidden></div></header>
+<div id="dashwrap" class="collapse"><div>
+<section class="dash" aria-label="全体進捗">
+<div class="card"><h3>全体の進捗</h3><div class="heroes">
+<div class="hero"><div id="ringPrep"></div><div><div class="muted">準備済（購入・在庫確保）</div><div class="big" id="prepared"></div></div></div>
+<div class="hero"><div id="ringConf"></div><div><div class="muted">条件確認済（要確認品）</div><div class="big" id="confirmed"></div></div></div>
+</div></div>
+<div class="card"><h3>輸送区分別の準備状況　<span style="font-weight:400">（押すとその区分だけ表示）</span></h3><div class="matrix" id="matrix"></div></div>
+<div class="card"><h3>購入金額の合計</h3><div class="spendbig" id="spendtotal"></div><div class="muted" id="spendsub"></div><div class="stack" id="spendstack" aria-hidden="true"></div><div class="spendlist" id="spendlist"></div></div>
+<div class="card"><h3>カテゴリー別の準備状況　<span style="font-weight:400">（押すとそのカテゴリーだけ表示）</span></h3><div class="catgrid" id="catbars"></div></div>
+</section>
+</div></div>
+<div class="notice"><span>航空便：引っ越し日＋25日 ／ 船便：＋80日。輸送割当は暫定案です。原材料・危険物・医薬品などの条件を確認してから梱包してください。</span><span class="legend" id="legend"></span></div>
+<section class="fpanel" aria-label="絞り込み">
+<div class="fhead"><h2>絞り込み・表示</h2><div class="fsum" id="fsum"></div><button class="toggle" id="ftoggle" aria-controls="fwrap" aria-expanded="true"><span id="ftxt">閉じる</span> <span class="chev" id="fchev" aria-hidden="true">▲</span></button></div>
+<div id="fwrap" class="collapse"><div><div class="filters">
+<div class="fl">検索</div><div class="searchrow"><input type="search" id="search" placeholder="品目を検索（例：味噌）" aria-label="品目検索"><button class="clear" id="clear">絞り込み解除</button></div>
+<div class="fl">渡航区分</div><div class="chips" id="f-person" role="group" aria-label="渡航区分"></div>
+<div class="fl">輸送手段</div><div class="chips" id="f-transport" role="group" aria-label="輸送手段"></div>
+<div class="fl statusrow">状態</div><div class="chips statusrow" id="f-status" role="group" aria-label="状態"></div>
+<div class="fl">カテゴリー</div><div class="chips" id="f-cat" role="group" aria-label="カテゴリー"></div>
+<div class="fl">表示通貨</div><div class="chips" id="f-disp" role="group" aria-label="金額の表示通貨"></div>
+<div class="ratewarn hidden" id="ratewarn"></div>
+</div></div></div>
+</section>
+<p class="count muted" id="count" aria-live="polite"></p>
+<section id="list"></section>
+<div class="foot"><p class="muted">チェック・数量・購入日・金額・メモ・為替レートは、Firebaseで家族の端末とリアルタイムに同期され、この端末にも保存されます。絞り込み・表示通貨・買い出しモードなどの表示設定は端末ごとです。念のための保管にはエクスポートを利用してください。元のExcelには自動反映されません。</p><button id="reset" class="danger">全チェック・数量変更・購入日・金額・メモを初期化（家族の端末からも消えます）</button></div>
+</main>
+<dialog id="setDlg" aria-labelledby="setTitle"><form method="dialog" class="dlg">
+<h2 id="setTitle">為替レート</h2>
+<div class="row"><span>1 ドル ＝</span><input type="number" id="rUSD" min="0" step="0.01" inputmode="decimal" placeholder="例：150"> 円</div>
+<div class="row"><span>1 ユーロ ＝</span><input type="number" id="rEUR" min="0" step="0.01" inputmode="decimal" placeholder="例：165"> 円</div>
+<p class="help">金額はすべて円で入力します。「絞り込み・表示」で表示通貨をドル・ユーロにすると、このレートで換算して表示します。</p>
+<div class="actions"><button value="cancel" formnovalidate>キャンセル</button><button value="save" class="primary">保存</button></div>
+</form></dialog>
+<dialog id="impDlg" aria-labelledby="impTitle"><form method="dialog" class="dlg">
+<h2 id="impTitle">データのインポート</h2><div id="impSummary"></div>
+<p class="help"><b>統合</b>：今のデータを残したまま、読み込んだデータを追加します（同じ項目は読み込んだ側で上書き）。<br><b>置き換え</b>：今のデータを消して、読み込んだデータだけにします。</p>
+<div class="actions"><button value="cancel">キャンセル</button><button value="replace">置き換え</button><button value="merge" class="primary">統合</button></div>
+</form></dialog>
+<script>
+const RULES={"調味料・要原料確認": {"note": "アルコール含有は航空便不可。肉・乳・卵・香辛料含有は業者便不可。別送の輸入条件を確認。", "conditional": true}, "加工食品・受託条件付き": {"note": "肉・乳・卵・香辛料含有を想定し受託のみ。EU法の例外に適合する商品に限る。肉入り不可、肉エキスは香料等の例外を確認。不可なら現地調達。", "conditional": true}, "一般食品・植物性": {"note": "市販・未開封・常温保存。植物検疫・禁止成分・アルコールの有無を確認。", "conditional": true}, "魚介・要条件確認": {"note": "業者は魚介可。他の禁止成分なしが条件。EU個人携行魚介合計20kg枠等。別送は輸入条件を業者確認。", "conditional": true}, "加工食品・要原料確認": {"note": "肉・乳・卵・香辛料が少しでも入れば業者便不可。アルコール入りは航空便不可。商品確認後に割当変更。", "conditional": true}, "植物検疫・要確認": {"note": "乾燥・加工状態による検疫条件を確認後に輸送。不可なら現地調達。", "conditional": true}, "香辛料・受託のみ": {"note": "業者航空・船便禁止。市販の加工済み品に限定し、検疫条件確認。", "conditional": true}, "一般用品": {"note": "通常品を想定。液体・刃物は受託中心。危険物・新品耐久品の条件は個別確認。", "conditional": false}, "シート・非危険物限定": {"note": "ノンアルコール・非危険物を選択。アルコール入りは業者条件を確認。", "conditional": true}, "危険物・要仕様確認": {"note": "スプレー・香水・制汗剤等は業者航空便不可、船便可（業者条件）。受託は航空会社の許容条件・容量を確認。", "conditional": true}, "個人使用量・要確定": {"note": "使用者・度数・枚数を確認。月数は確定済みの目安。実重量・容積未計測。 使用者別の必要量・重複分を確認。", "conditional": true}, "医薬品・個人携行のみ": {"note": "業者航空・船便不可。薬ごとの個人使用量（原則3か月）、成分確認。処方薬は英文資料・元包装。", "conditional": true}};
+const items=[{"id":1,"cat":"基本調味料","name":"醤油","unit":"ml","single":500,"family":500,"tasks":[{"route":1,"q":500},{"route":7,"q":500}],"rule":"調味料・要原料確認"},{"id":2,"cat":"基本調味料","name":"味噌","unit":"g","single":500,"family":1000,"tasks":[{"route":1,"q":500},{"route":7,"q":1000}],"rule":"調味料・要原料確認"},{"id":3,"cat":"基本調味料","name":"本みりん","unit":"ml","single":500,"family":1000,"tasks":[{"route":1,"q":500},{"route":5,"q":1000}],"rule":"加工食品・受託条件付き","note":"受託。酒類扱いの場合、17歳以上の2L枠等を他酒類と合算。商品分類を確認。"},{"id":4,"cat":"基本調味料","name":"料理酒","unit":"ml","single":500,"family":1000,"tasks":[{"route":1,"q":500},{"route":5,"q":1000}],"rule":"加工食品・受託条件付き","note":"受託。酒類扱いの場合、17歳以上の2L枠等を他酒類と合算。商品分類を確認。"},{"id":5,"cat":"基本調味料","name":"米酢","unit":"ml","single":300,"family":500,"tasks":[{"route":1,"q":300},{"route":7,"q":500}],"rule":"調味料・要原料確認"},{"id":6,"cat":"基本調味料","name":"めんつゆ","unit":"ml","single":500,"family":1000,"tasks":[{"route":1,"q":500},{"route":7,"q":1000}],"rule":"調味料・要原料確認"},{"id":7,"cat":"基本調味料","name":"白だし","unit":"ml","single":500,"family":1000,"tasks":[{"route":1,"q":500},{"route":7,"q":1000}],"rule":"調味料・要原料確認"},{"id":8,"cat":"基本調味料","name":"ポン酢","unit":"ml","single":300,"family":600,"tasks":[{"route":1,"q":300},{"route":7,"q":600}],"rule":"調味料・要原料確認"},{"id":9,"cat":"基本調味料","name":"ごま油","unit":"g","single":150,"family":150,"tasks":[{"route":1,"q":150},{"route":7,"q":150}],"rule":"一般食品・植物性"},{"id":10,"cat":"基本調味料","name":"お好み焼きソース","unit":"本","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":2}],"rule":"加工食品・受託条件付き"},{"id":11,"cat":"基本調味料","name":"たこ焼きソース","unit":"本","single":0,"family":1,"tasks":[{"route":5,"q":1}],"rule":"加工食品・受託条件付き"},{"id":12,"cat":"基本調味料","name":"マヨネーズ","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"加工食品・受託条件付き","extra":"卵等2kg枠の該当性を確認。"},{"id":13,"cat":"基本調味料","name":"味の素","unit":"g","single":50,"family":100,"tasks":[{"route":1,"q":20},{"route":2,"q":30},{"route":7,"q":100}],"rule":"一般食品・植物性"},{"id":14,"cat":"だし・乾物","name":"顆粒和風だし","unit":"g","single":120,"family":360,"tasks":[{"route":1,"q":40},{"route":2,"q":80},{"route":7,"q":360}],"rule":"魚介・要条件確認"},{"id":15,"cat":"だし・乾物","name":"昆布だし","unit":"g","single":60,"family":120,"tasks":[{"route":1,"q":20},{"route":2,"q":40},{"route":7,"q":120}],"rule":"魚介・要条件確認"},{"id":16,"cat":"だし・乾物","name":"かつお節","unit":"g","single":30,"family":100,"tasks":[{"route":1,"q":10},{"route":2,"q":20},{"route":7,"q":100}],"rule":"魚介・要条件確認"},{"id":17,"cat":"だし・乾物","name":"だし昆布","unit":"g","single":50,"family":100,"tasks":[{"route":1,"q":20},{"route":2,"q":30},{"route":7,"q":100}],"rule":"一般食品・植物性"},{"id":18,"cat":"だし・乾物","name":"乾燥わかめ","unit":"g","single":30,"family":90,"tasks":[{"route":1,"q":10},{"route":2,"q":20},{"route":7,"q":90}],"rule":"一般食品・植物性"},{"id":19,"cat":"だし・乾物","name":"焼き海苔（全形）","unit":"枚","single":10,"family":30,"tasks":[{"route":1,"q":4},{"route":2,"q":6},{"route":7,"q":30}],"rule":"一般食品・植物性"},{"id":20,"cat":"だし・乾物","name":"味付け海苔","unit":"袋","single":1,"family":3,"tasks":[{"route":1,"q":1},{"route":7,"q":3}],"rule":"加工食品・要原料確認"},{"id":21,"cat":"だし・乾物","name":"塩昆布","unit":"g","single":30,"family":90,"tasks":[{"route":1,"q":10},{"route":2,"q":20},{"route":7,"q":90}],"rule":"加工食品・要原料確認"},{"id":22,"cat":"だし・乾物","name":"ひじき","unit":"g","single":20,"family":60,"tasks":[{"route":1,"q":7},{"route":2,"q":13},{"route":7,"q":60}],"rule":"一般食品・植物性"},{"id":23,"cat":"だし・乾物","name":"切り干し大根","unit":"g","single":30,"family":90,"tasks":[{"route":1,"q":10},{"route":2,"q":20},{"route":7,"q":90}],"rule":"植物検疫・要確認"},{"id":24,"cat":"だし・乾物","name":"高野豆腐","unit":"袋","single":1,"family":3,"tasks":[{"route":1,"q":1},{"route":7,"q":3}],"rule":"一般食品・植物性"},{"id":25,"cat":"だし・乾物","name":"干し椎茸","unit":"g","single":30,"family":60,"tasks":[{"route":1,"q":10},{"route":2,"q":20},{"route":7,"q":60}],"rule":"一般食品・植物性"},{"id":26,"cat":"だし・乾物","name":"ごま（いりごま）","unit":"g","single":50,"family":100,"tasks":[{"route":1,"q":20},{"route":2,"q":30},{"route":7,"q":100}],"rule":"一般食品・植物性"},{"id":27,"cat":"だし・乾物","name":"きな粉","unit":"g","single":100,"family":200,"tasks":[{"route":1,"q":30},{"route":2,"q":70},{"route":7,"q":200}],"rule":"一般食品・植物性"},{"id":28,"cat":"だし・乾物","name":"麩","unit":"袋","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":7,"q":2}],"rule":"加工食品・要原料確認"},{"id":29,"cat":"だし・乾物","name":"とろろ昆布","unit":"袋","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":7,"q":2}],"rule":"加工食品・要原料確認"},{"id":30,"cat":"香辛料・薬味","name":"わさび","unit":"本","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":2}],"rule":"香辛料・受託のみ"},{"id":31,"cat":"香辛料・薬味","name":"からし","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"香辛料・受託のみ"},{"id":32,"cat":"香辛料・薬味","name":"チューブ生姜","unit":"本","single":2,"family":3,"tasks":[{"route":1,"q":2},{"route":5,"q":3}],"rule":"香辛料・受託のみ"},{"id":33,"cat":"香辛料・薬味","name":"チューブにんにく","unit":"本","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":2}],"rule":"香辛料・受託のみ"},{"id":34,"cat":"香辛料・薬味","name":"七味唐辛子","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"香辛料・受託のみ"},{"id":35,"cat":"香辛料・薬味","name":"一味唐辛子","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"香辛料・受託のみ"},{"id":36,"cat":"香辛料・薬味","name":"こしょう","unit":"本","single":1,"family":0,"tasks":[{"route":1,"q":1}],"rule":"香辛料・受託のみ"},{"id":37,"cat":"香辛料・薬味","name":"味付塩こしょう","unit":"本","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":2}],"rule":"香辛料・受託のみ"},{"id":38,"cat":"主食・加工食品","name":"日本米（精米）","unit":"kg","single":2,"family":3,"tasks":[{"route":1,"q":2},{"route":5,"q":3}],"rule":"一般食品・植物性"},{"id":39,"cat":"主食・加工食品","name":"パックご飯","unit":"食","single":5,"family":8,"tasks":[{"route":1,"q":3},{"route":2,"q":2},{"route":5,"q":2},{"route":7,"q":6}],"rule":"一般食品・植物性"},{"id":40,"cat":"主食・加工食品","name":"うどん（乾麺）","unit":"g","single":500,"family":1000,"tasks":[{"route":1,"q":200},{"route":2,"q":300},{"route":7,"q":1000}],"rule":"一般食品・植物性"},{"id":41,"cat":"主食・加工食品","name":"そば（乾麺）","unit":"g","single":400,"family":800,"tasks":[{"route":1,"q":200},{"route":2,"q":200},{"route":7,"q":800}],"rule":"加工食品・要原料確認"},{"id":42,"cat":"主食・加工食品","name":"ふりかけ","unit":"袋","single":2,"family":6,"tasks":[{"route":1,"q":2},{"route":5,"q":6}],"rule":"加工食品・受託条件付き"},{"id":43,"cat":"主食・加工食品","name":"お茶漬けの素","unit":"袋","single":1,"family":3,"tasks":[{"route":1,"q":1},{"route":5,"q":3}],"rule":"加工食品・受託条件付き"},{"id":44,"cat":"主食・加工食品","name":"インスタント味噌汁","unit":"食","single":30,"family":30,"tasks":[{"route":1,"q":10},{"route":2,"q":20},{"route":5,"q":10},{"route":7,"q":20}],"rule":"加工食品・要原料確認","extra":"禁止成分入りなら航空・船便分も受託へ変更。"},{"id":45,"cat":"主食・加工食品","name":"カレールー","unit":"箱","single":2,"family":4,"tasks":[{"route":1,"q":2},{"route":5,"q":4}],"rule":"加工食品・受託条件付き"},{"id":46,"cat":"主食・加工食品","name":"ハヤシライスルー","unit":"箱","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":2}],"rule":"加工食品・受託条件付き"},{"id":47,"cat":"主食・加工食品","name":"シチュールー","unit":"箱","single":1,"family":3,"tasks":[{"route":1,"q":1},{"route":5,"q":3}],"rule":"加工食品・受託条件付き"},{"id":48,"cat":"主食・加工食品","name":"インスタントラーメン","unit":"食","single":5,"family":10,"tasks":[{"route":1,"q":5},{"route":5,"q":10}],"rule":"加工食品・受託条件付き"},{"id":49,"cat":"主食・加工食品","name":"レトルト食品","unit":"食","single":10,"family":10,"tasks":[{"route":1,"q":10},{"route":5,"q":10}],"rule":"加工食品・受託条件付き","extra":"肉そのものを含む製品は持参不可。適法な代替商品を選択。"},{"id":50,"cat":"主食・加工食品","name":"ツナ・サバ缶","unit":"缶","single":2,"family":2,"tasks":[{"route":1,"q":1},{"route":2,"q":1},{"route":7,"q":2}],"rule":"魚介・要条件確認"},{"id":51,"cat":"主食・加工食品","name":"梅干し","unit":"g","single":200,"family":400,"tasks":[{"route":1,"q":70},{"route":2,"q":130},{"route":7,"q":400}],"rule":"加工食品・要原料確認"},{"id":52,"cat":"主食・加工食品","name":"片栗粉","unit":"g","single":200,"family":300,"tasks":[{"route":1,"q":70},{"route":2,"q":130},{"route":7,"q":300}],"rule":"一般食品・植物性"},{"id":53,"cat":"主食・加工食品","name":"お好み焼き粉","unit":"g","single":200,"family":1000,"tasks":[{"route":1,"q":200},{"route":5,"q":1000}],"rule":"加工食品・受託条件付き"},{"id":54,"cat":"飲料・お菓子","name":"粉末緑茶","unit":"g","single":50,"family":100,"tasks":[{"route":1,"q":20},{"route":2,"q":30},{"route":7,"q":100}],"rule":"一般食品・植物性"},{"id":55,"cat":"飲料・お菓子","name":"粉末ほうじ茶","unit":"g","single":50,"family":100,"tasks":[{"route":1,"q":20},{"route":2,"q":30},{"route":7,"q":100}],"rule":"一般食品・植物性"},{"id":56,"cat":"飲料・お菓子","name":"麦茶パック","unit":"包","single":54,"family":162,"tasks":[{"route":1,"q":18},{"route":2,"q":36},{"route":5,"q":30},{"route":7,"q":132}],"rule":"一般食品・植物性"},{"id":57,"cat":"飲料・お菓子","name":"粉末スポーツ飲料","unit":"L分","single":5,"family":15,"tasks":[{"route":1,"q":2},{"route":2,"q":3},{"route":7,"q":15}],"rule":"加工食品・要原料確認"},{"id":58,"cat":"飲料・お菓子","name":"せんべい","unit":"袋","single":2,"family":5,"tasks":[{"route":1,"q":2},{"route":5,"q":2},{"route":7,"q":3}],"rule":"加工食品・要原料確認"},{"id":59,"cat":"飲料・お菓子","name":"子供用のお菓子","unit":"袋","single":0,"family":15,"tasks":[{"route":5,"q":15}],"rule":"加工食品・受託条件付き"},{"id":60,"cat":"飲料・お菓子","name":"インスタントコーヒー","unit":"瓶","single":1,"family":0,"tasks":[{"route":1,"q":1}],"rule":"一般食品・植物性"},{"id":61,"cat":"キッチン用品","name":"サランラップ・クレラップ","unit":"本","single":2,"family":8,"tasks":[{"route":1,"q":1},{"route":2,"q":1},{"route":5,"q":1},{"route":7,"q":7}],"rule":"一般用品"},{"id":62,"cat":"キッチン用品","name":"アルミホイル","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":63,"cat":"キッチン用品","name":"フリーザーバッグ","unit":"枚","single":20,"family":120,"tasks":[{"route":1,"q":10},{"route":2,"q":10},{"route":5,"q":20},{"route":7,"q":100}],"rule":"一般用品"},{"id":64,"cat":"キッチン用品","name":"ポリ袋・アイラップ","unit":"枚","single":60,"family":360,"tasks":[{"route":1,"q":20},{"route":2,"q":40},{"route":5,"q":60},{"route":7,"q":300}],"rule":"一般用品"},{"id":65,"cat":"キッチン用品","name":"排水口用水切りネット","unit":"枚","single":100,"family":200,"tasks":[{"route":1,"q":30},{"route":2,"q":70},{"route":5,"q":30},{"route":7,"q":170}],"rule":"一般用品"},{"id":66,"cat":"キッチン用品","name":"食器洗いスポンジ","unit":"個","single":3,"family":12,"tasks":[{"route":1,"q":1},{"route":2,"q":2},{"route":5,"q":2},{"route":7,"q":10}],"rule":"一般用品"},{"id":67,"cat":"キッチン用品","name":"メラミンスポンジ","unit":"袋","single":1,"family":2,"tasks":[{"route":2,"q":1},{"route":7,"q":2}],"rule":"一般用品"},{"id":68,"cat":"キッチン用品","name":"キッチンペーパー","unit":"ロール","single":1,"family":1,"tasks":[{"route":2,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":69,"cat":"キッチン用品","name":"お弁当用ピック","unit":"セット","single":0,"family":2,"tasks":[{"route":5,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":70,"cat":"キッチン用品","name":"お茶・だしパック","unit":"枚","single":50,"family":200,"tasks":[{"route":1,"q":20},{"route":2,"q":30},{"route":7,"q":200}],"rule":"一般用品"},{"id":71,"cat":"キッチン用品","name":"浄水器交換カートリッジ","unit":"個","single":1,"family":3,"tasks":[{"route":1,"q":1},{"route":7,"q":3}],"rule":"一般用品"},{"id":72,"cat":"キッチン用品","name":"使い捨て手袋","unit":"枚","single":50,"family":100,"tasks":[{"route":1,"q":15},{"route":2,"q":35},{"route":5,"q":20},{"route":7,"q":80}],"rule":"一般用品"},{"id":73,"cat":"キッチン用品","name":"水筒洗浄用スポンジブラシ","unit":"本","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":7,"q":2}],"rule":"一般用品","extra":"耐久品は既使用品優先。新品レシート保管。"},{"id":74,"cat":"キッチン用品","name":"爪楊枝","unit":"箱","single":1,"family":1,"tasks":[{"route":2,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":75,"cat":"キッチン用品","name":"袋密封用クリップ","unit":"個","single":5,"family":15,"tasks":[{"route":1,"q":5},{"route":7,"q":15}],"rule":"一般用品","extra":"耐久品は既使用品優先。新品レシート保管。"},{"id":76,"cat":"キッチン用品","name":"輪ゴム","unit":"箱","single":1,"family":0,"tasks":[{"route":2,"q":1}],"rule":"一般用品"},{"id":77,"cat":"キッチン用品","name":"割り箸","unit":"膳","single":20,"family":50,"tasks":[{"route":1,"q":10},{"route":2,"q":10},{"route":7,"q":50}],"rule":"一般用品"},{"id":78,"cat":"キッチン用品","name":"製氷トレー","unit":"個","single":1,"family":1,"tasks":[{"route":2,"q":1},{"route":7,"q":1}],"rule":"一般用品","extra":"耐久品は既使用品優先。新品レシート保管。"},{"id":79,"cat":"洗濯・掃除用品","name":"洗濯ネット","unit":"枚","single":3,"family":6,"tasks":[{"route":1,"q":2},{"route":2,"q":1},{"route":7,"q":6}],"rule":"一般用品"},{"id":80,"cat":"洗濯・掃除用品","name":"クイックルワイパー替えシート","unit":"枚","single":30,"family":180,"tasks":[{"route":1,"q":10},{"route":2,"q":20},{"route":5,"q":20},{"route":7,"q":160}],"rule":"シート・非危険物限定"},{"id":81,"cat":"洗濯・掃除用品","name":"コロコロ替えテープ","unit":"本","single":3,"family":12,"tasks":[{"route":1,"q":1},{"route":2,"q":2},{"route":7,"q":12}],"rule":"一般用品"},{"id":82,"cat":"洗濯・掃除用品","name":"トイレ掃除シート","unit":"袋","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":7,"q":2}],"rule":"シート・非危険物限定"},{"id":83,"cat":"洗濯・掃除用品","name":"除菌ウェットティッシュ","unit":"袋","single":2,"family":2,"tasks":[{"route":1,"q":1},{"route":2,"q":1},{"route":5,"q":1},{"route":7,"q":1}],"rule":"シート・非危険物限定"},{"id":84,"cat":"洗濯・掃除用品","name":"ゴミ袋","unit":"枚","single":10,"family":10,"tasks":[{"route":1,"q":10},{"route":5,"q":10}],"rule":"一般用品"},{"id":85,"cat":"洗濯・掃除用品","name":"掃除用ゴム手袋","unit":"双","single":1,"family":3,"tasks":[{"route":1,"q":1},{"route":7,"q":3}],"rule":"一般用品"},{"id":86,"cat":"洗濯・掃除用品","name":"クイックルワイパー本体","unit":"本","single":1,"family":0,"tasks":[{"route":2,"q":1}],"rule":"一般用品","extra":"耐久品は既使用品優先。新品レシート保管。"},{"id":87,"cat":"洗濯・掃除用品","name":"ハンガー","unit":"本","single":15,"family":45,"tasks":[{"route":1,"q":5},{"route":2,"q":10},{"route":7,"q":45}],"rule":"一般用品","extra":"耐久品は既使用品優先。新品レシート保管。"},{"id":88,"cat":"洗濯・掃除用品","name":"ピンチ付きハンガー","unit":"個","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":7,"q":2}],"rule":"一般用品","extra":"耐久品は既使用品優先。新品レシート保管。"},{"id":89,"cat":"衛生・バス用品","name":"大人用歯ブラシ","unit":"本","single":3,"family":12,"tasks":[{"route":1,"q":1},{"route":2,"q":2},{"route":5,"q":2},{"route":7,"q":10}],"rule":"一般用品"},{"id":90,"cat":"衛生・バス用品","name":"子供用歯ブラシ","unit":"本","single":0,"family":12,"tasks":[{"route":5,"q":2},{"route":7,"q":10}],"rule":"一般用品"},{"id":91,"cat":"衛生・バス用品","name":"電動歯ブラシ替えブラシ","unit":"本","single":1,"family":4,"tasks":[{"route":1,"q":1},{"route":7,"q":4}],"rule":"一般用品"},{"id":92,"cat":"衛生・バス用品","name":"大人用歯磨き粉","unit":"本","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":93,"cat":"衛生・バス用品","name":"子供用歯磨き粉","unit":"本","single":0,"family":4,"tasks":[{"route":5,"q":1},{"route":7,"q":3}],"rule":"一般用品"},{"id":94,"cat":"衛生・バス用品","name":"デンタルフロス","unit":"個","single":1,"family":4,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":3}],"rule":"一般用品"},{"id":95,"cat":"衛生・バス用品","name":"歯間ブラシ","unit":"袋","single":1,"family":4,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":3}],"rule":"一般用品"},{"id":96,"cat":"衛生・バス用品","name":"カミソリ替刃","unit":"個","single":4,"family":8,"tasks":[{"route":1,"q":2},{"route":2,"q":2},{"route":5,"q":2},{"route":7,"q":6}],"rule":"一般用品"},{"id":97,"cat":"衛生・バス用品","name":"シェービング剤","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":7,"q":1}],"rule":"危険物・要仕様確認"},{"id":98,"cat":"衛生・バス用品","name":"綿棒","unit":"本","single":100,"family":200,"tasks":[{"route":1,"q":30},{"route":2,"q":70},{"route":5,"q":50},{"route":7,"q":150}],"rule":"一般用品"},{"id":99,"cat":"衛生・バス用品","name":"大人用マスク","unit":"枚","single":30,"family":60,"tasks":[{"route":0,"q":10},{"route":1,"q":20},{"route":4,"q":10},{"route":5,"q":10},{"route":7,"q":40}],"rule":"一般用品"},{"id":100,"cat":"衛生・バス用品","name":"子供用マスク","unit":"枚","single":0,"family":60,"tasks":[{"route":4,"q":10},{"route":5,"q":10},{"route":7,"q":40}],"rule":"一般用品"},{"id":101,"cat":"衛生・バス用品","name":"シャンプー","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"一般用品"},{"id":102,"cat":"衛生・バス用品","name":"コンディショナー","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"一般用品"},{"id":103,"cat":"衛生・バス用品","name":"生理用品","unit":"袋","single":0,"family":12,"tasks":[{"route":5,"q":2},{"route":7,"q":10}],"rule":"一般用品"},{"id":104,"cat":"衛生・バス用品","name":"おりものシート","unit":"枚","single":0,"family":180,"tasks":[{"route":5,"q":30},{"route":7,"q":150}],"rule":"一般用品"},{"id":105,"cat":"衛生・バス用品","name":"コンタクトレンズ","unit":"月分","single":3,"family":6,"tasks":[{"route":0,"q":3},{"route":4,"q":6}],"rule":"個人使用量・要確定"},{"id":106,"cat":"衛生・バス用品","name":"コンタクト洗浄液","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"一般用品"},{"id":107,"cat":"衛生・バス用品","name":"ポケットティッシュ","unit":"個","single":10,"family":20,"tasks":[{"route":0,"q":2},{"route":1,"q":8},{"route":4,"q":4},{"route":5,"q":16}],"rule":"一般用品"},{"id":108,"cat":"美容用品","name":"洗顔料","unit":"本","single":2,"family":4,"tasks":[{"route":1,"q":1},{"route":2,"q":1},{"route":5,"q":1},{"route":7,"q":3}],"rule":"一般用品"},{"id":109,"cat":"美容用品","name":"クレンジング","unit":"本","single":0,"family":3,"tasks":[{"route":5,"q":1},{"route":7,"q":2}],"rule":"一般用品"},{"id":110,"cat":"美容用品","name":"化粧水","unit":"本","single":1,"family":3,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":2}],"rule":"一般用品"},{"id":111,"cat":"美容用品","name":"乳液・保湿クリーム","unit":"個","single":1,"family":3,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":2}],"rule":"一般用品"},{"id":112,"cat":"美容用品","name":"美容液","unit":"本","single":0,"family":2,"tasks":[{"route":5,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":113,"cat":"美容用品","name":"日焼け止め","unit":"本","single":1,"family":4,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":3}],"rule":"一般用品"},{"id":114,"cat":"美容用品","name":"化粧下地","unit":"本","single":0,"family":2,"tasks":[{"route":5,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":115,"cat":"美容用品","name":"ファンデーション","unit":"個","single":0,"family":2,"tasks":[{"route":5,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":116,"cat":"美容用品","name":"フェイスパウダー","unit":"個","single":0,"family":1,"tasks":[{"route":5,"q":1}],"rule":"一般用品"},{"id":117,"cat":"美容用品","name":"アイメイク用品","unit":"式","single":0,"family":1,"tasks":[{"route":5,"q":1}],"rule":"一般用品"},{"id":118,"cat":"美容用品","name":"リップ用品","unit":"本","single":0,"family":3,"tasks":[{"route":5,"q":1},{"route":7,"q":2}],"rule":"一般用品"},{"id":119,"cat":"美容用品","name":"ヘアケア用品","unit":"本","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":1}],"rule":"危険物・要仕様確認"},{"id":120,"cat":"美容用品","name":"香水","unit":"本","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"危険物・要仕様確認"},{"id":121,"cat":"美容用品","name":"制汗剤","unit":"個","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":1}],"rule":"危険物・要仕様確認"},{"id":122,"cat":"子供用品・文房具","name":"おむつ・夜用おむつ","unit":"枚","single":0,"family":30,"tasks":[{"route":5,"q":10},{"route":6,"q":20}],"rule":"一般用品"},{"id":123,"cat":"子供用品・文房具","name":"名前シール","unit":"枚","single":0,"family":200,"tasks":[{"route":5,"q":50},{"route":7,"q":150}],"rule":"一般用品"},{"id":124,"cat":"子供用品・文房具","name":"鉛筆","unit":"本","single":0,"family":24,"tasks":[{"route":5,"q":4},{"route":7,"q":20}],"rule":"一般用品"},{"id":125,"cat":"子供用品・文房具","name":"消しゴム","unit":"個","single":0,"family":6,"tasks":[{"route":5,"q":2},{"route":7,"q":4}],"rule":"一般用品"},{"id":126,"cat":"子供用品・文房具","name":"色鉛筆・クレヨン","unit":"セット","single":0,"family":2,"tasks":[{"route":5,"q":1},{"route":7,"q":1}],"rule":"一般用品"},{"id":127,"cat":"子供用品・文房具","name":"折り紙","unit":"枚","single":0,"family":500,"tasks":[{"route":5,"q":100},{"route":7,"q":400}],"rule":"一般用品"},{"id":128,"cat":"子供用品・文房具","name":"シールブック","unit":"冊","single":0,"family":12,"tasks":[{"route":4,"q":1},{"route":5,"q":1},{"route":7,"q":10}],"rule":"一般用品"},{"id":129,"cat":"子供用品・文房具","name":"日本語学習ドリル","unit":"冊","single":0,"family":24,"tasks":[{"route":5,"q":2},{"route":7,"q":22}],"rule":"一般用品"},{"id":130,"cat":"子供用品・文房具","name":"ノート","unit":"冊","single":1,"family":4,"tasks":[{"route":1,"q":1},{"route":5,"q":1},{"route":7,"q":3}],"rule":"一般用品"},{"id":131,"cat":"子供用品・文房具","name":"ボールペン","unit":"本","single":2,"family":4,"tasks":[{"route":0,"q":1},{"route":1,"q":1},{"route":4,"q":1},{"route":5,"q":1},{"route":7,"q":2}],"rule":"一般用品"},{"id":132,"cat":"医薬品・救急用品","name":"本人の処方薬","unit":"月分","single":3,"family":0,"tasks":[{"route":0,"q":3}],"rule":"医薬品・個人携行のみ"},{"id":133,"cat":"医薬品・救急用品","name":"妻の処方薬","unit":"月分","single":0,"family":3,"tasks":[{"route":4,"q":3}],"rule":"医薬品・個人携行のみ"},{"id":134,"cat":"医薬品・救急用品","name":"子供の処方薬","unit":"必要量","single":0,"family":null,"tasks":[{"route":4,"q":null}],"rule":"医薬品・個人携行のみ","extra":"必要量が未確定。機内携行予定。量が決まったらメモに記録。"},{"id":135,"cat":"医薬品・救急用品","name":"解熱鎮痛薬","unit":"箱","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"医薬品・個人携行のみ"},{"id":136,"cat":"医薬品・救急用品","name":"風邪薬","unit":"箱","single":1,"family":1,"tasks":[{"route":1,"q":1},{"route":5,"q":1}],"rule":"医薬品・個人携行のみ"},{"id":137,"cat":"医薬品・救急用品","name":"胃腸薬・整腸剤","unit":"箱","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":2}],"rule":"医薬品・個人携行のみ"},{"id":138,"cat":"医薬品・救急用品","name":"アレルギー薬","unit":"必要量","single":null,"family":null,"tasks":[{"route":0,"q":null},{"route":4,"q":null}],"rule":"医薬品・個人携行のみ","extra":"必要量が未確定。機内携行予定。量が決まったらメモに記録。"},{"id":139,"cat":"医薬品・救急用品","name":"目薬","unit":"本","single":1,"family":2,"tasks":[{"route":0,"q":1},{"route":4,"q":2}],"rule":"医薬品・個人携行のみ"},{"id":140,"cat":"医薬品・救急用品","name":"子供用解熱剤","unit":"箱","single":0,"family":1,"tasks":[{"route":4,"q":1}],"rule":"医薬品・個人携行のみ"},{"id":141,"cat":"医薬品・救急用品","name":"皮膚用塗り薬","unit":"本","single":1,"family":2,"tasks":[{"route":1,"q":1},{"route":5,"q":2}],"rule":"医薬品・個人携行のみ"},{"id":142,"cat":"医薬品・救急用品","name":"絆創膏","unit":"枚","single":20,"family":50,"tasks":[{"route":0,"q":5},{"route":1,"q":15},{"route":4,"q":10},{"route":5,"q":40}],"rule":"一般用品"},{"id":143,"cat":"医薬品・救急用品","name":"虫よけ用品","unit":"個","single":0,"family":1,"tasks":[{"route":7,"q":1}],"rule":"危険物・要仕様確認"}];
+items.forEach(i=>{const r=RULES[i.rule];i.note=i.note||r.note+(i.extra?' '+i.extra:'');i.conditional=r.conditional;});
+const routes=['単身・機内','単身・受託','単身・航空便','単身・船便','家族・機内','家族・受託','家族・航空便','家族・船便'];
+const PERSON=['単身','家族'],MODE=['機内','受託','航空便','船便'],MCOLOR=['var(--t0)','var(--t1)','var(--t2)','var(--t3)'];
+const CUR={JPY:{sym:'¥',name:'円',dec:0},USD:{sym:'$',name:'ドル',dec:2},EUR:{sym:'€',name:'ユーロ',dec:2}},CURS=Object.keys(CUR);
+const KEY='de-relocation-checklist-143-v1',UIKEY='de-relocation-checklist-ui';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SECTIONS=['prep','confirm','memo','purchase','price','qty'];
+const blank=()=>({prep:{},confirm:{},memo:{},purchase:{},price:{},qty:{},settings:{usd:null,eur:null}});
+let state=blank(),storeOK=true;const F={person:'',transport:'',status:'',cat:''};
+const posNum=x=>typeof x==='number'&&isFinite(x)&&x>0?x:null;const nonNeg=x=>typeof x==='number'&&isFinite(x)&&x>=0;
+function normalize(v){if(!v||typeof v!=='object')throw Error('形式が違います');const out=blank();
+ const s=v.settings;if(s&&typeof s==='object'){out.settings.usd=posNum(s.usd);out.settings.eur=posNum(s.eur)}
+ for(const k of SECTIONS){const src=v[k];if(!src||typeof src!=='object')continue;for(const [id,x] of Object.entries(src)){if(!/^\d+(?:-\d+)?$/.test(id))continue;
+  if(k==='memo'){if(typeof x==='string')out.memo[id]=x}
+  else if(k==='purchase'){if(typeof x==='string'&&/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(x))out.purchase[id]=x.slice(0,10)}
+  else if(k==='price'){if(nonNeg(x))out.price[id]=x;else if(x&&typeof x==='object'&&nonNeg(x.a)){const r=x.c==='JPY'?1:x.c==='USD'?out.settings.usd:x.c==='EUR'?out.settings.eur:null;if(r)out.price[id]=Math.round(x.a*r)}}
+  else if(k==='qty'){if(nonNeg(x))out.qty[id]=x}
+  else if(typeof x==='boolean')out[k][id]=x}}
+ return out}
+try{const saved=localStorage.getItem(KEY);if(saved)state=normalize(JSON.parse(saved));}catch(e){storeOK=false;}
+let UI={dash:'open',filt:'open',shop:false,recent:[],disp:'JPY'};
+try{const u=localStorage.getItem(UIKEY);if(u==='open'||u==='closed')UI.dash=u;else if(u){const p=JSON.parse(u);if(p.dash==='closed')UI.dash='closed';if(p.filt==='closed')UI.filt='closed';UI.shop=p.shop===true;if(Array.isArray(p.recent))UI.recent=p.recent.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).slice(0,3);if(CUR[p.disp])UI.disp=p.disp}}catch(e){}
+function saveUI(){try{localStorage.setItem(UIKEY,JSON.stringify(UI))}catch(e){}}
+const $=id=>document.getElementById(id);
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state));storeOK=true;}catch(e){storeOK=false;}$('storage').textContent=storeOK?'変更は家族の端末と同期し、この端末にも保存します。':'この端末には保存できない環境です（同期は有効）。';}
+/* ---- sync ---- */
+let synced=null,diffTimer=null;
+const nv=v=>v===undefined||v===false||v===''||v===null?null:v;
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function hasData(st){return SECTIONS.some(k=>Object.values(st[k]).some(v=>nv(v)!==null))||!!st.settings.usd||!!st.settings.eur}
+function toRemote(st){const o={settings:{usd:st.settings.usd,eur:st.settings.eur}};for(const k of SECTIONS){o[k]={};for(const [id,v] of Object.entries(st[k]))if(nv(v)!==null)o[k][id]=v}return o}
+function pushDiff(){diffTimer=null;if(!window.__sync||!synced)return;const up={};
+ for(const k of SECTIONS){const a=synced[k],b=state[k];for(const id of new Set([...Object.keys(a),...Object.keys(b)])){const x=nv(a[id]),y=nv(b[id]);if(JSON.stringify(x)!==JSON.stringify(y))up[k+'/'+id]=y}}
+ for(const r of ['usd','eur'])if(nv(synced.settings[r])!==nv(state.settings[r]))up['settings/'+r]=nv(state.settings[r]);
+ if(Object.keys(up).length){window.__sync.update(up);synced=clone(state)}}
+function save(){saveLocal();if(synced&&!diffTimer)diffTimer=setTimeout(pushDiff,0)}
+function setSync(cls,txt){const e=$('syncst');e.className='syncst '+cls;e.lastChild.textContent=txt}
+window.SyncUI={
+ online(on){if(synced)setSync(on?'on':'',on?'同期中':'オフライン（再接続で送信）')},
+ error(e){console.error(e);setSync('err','同期エラー')},
+ remote(val){const first=!synced;
+  if(first&&(val===null||val===undefined)&&hasData(state)){synced=blank();setSync('on','同期中');pushDiff();return}
+  let next;try{next=normalize(val||{})}catch(e){return}
+  if(diffTimer){clearTimeout(diffTimer);pushDiff();return}
+  state=next;synced=clone(next);saveLocal();setSync('on','同期中');refreshFromRemote()}};
+setTimeout(()=>{if(!synced)setSync('err','同期サーバーに接続できません（この端末だけで動作中）')},10000);
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function btn(cls,txt){const b=el('button',cls,txt);b.type='button';return b}
+const cats=[...new Set(items.map(i=>i.cat))];
+function key(i,t){return i.id+'-'+t.route}const all=items.flatMap(i=>i.tasks.map(t=>({i,t})));const ready=(i,t)=>!!state.prep[key(i,t)];
+function ratio(a,b){return b?Math.round(a/b*100):0}function pct(a,b){return b?a/b*100:0}
+function effQ(i,t){const k=key(i,t);return k in state.qty?state.qty[k]:t.q}
+function sumQ(i,ts){let s=0;for(const t of ts){const q=effQ(i,t);if(q===null)return null;s+=q}return s}
+function qty(q,u){return q===null?'要確定':(+q.toFixed(3)).toLocaleString('ja-JP')+u}
+function matches(t){return (F.person===''||String(Math.floor(t.route/4))===F.person)&&(F.transport===''||String(t.route%4)===F.transport)}
+function textMatch(i){const s=$('search').value.trim().toLowerCase();return !s||(i.name+' '+i.cat+' '+i.note).toLowerCase().includes(s)}
+/* money: input is always JPY; display currency chosen in filters */
+function rate(c){return c==='JPY'?1:c==='USD'?state.settings.usd:state.settings.eur}
+function dispCur(){return rate(UI.disp)?UI.disp:'JPY'}
+function fmtC(x,c){const d=CUR[c].dec;return CUR[c].sym+x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function money(yen){const c=dispCur();return fmtC(yen/rate(c),c)}
+function sumYen(keys){let total=0,n=0;for(const k of keys){const p=state.price[k];if(p===undefined)continue;n++;total+=p}return {total,n}}
+/* recent dates */
+function recentDates(){const r=[...UI.recent];if(r.length<3){const more=[...new Set(Object.values(state.purchase))].sort().reverse();for(const d of more){if(r.length>=3)break;if(!r.includes(d))r.push(d)}}return r.slice(0,3)}
+function pushRecent(d){UI.recent=[d,...UI.recent.filter(x=>x!==d)].slice(0,3);saveUI()}
+const WD='日月火水木金土';function shortDate(d){const [y,m,dd]=d.split('-').map(Number);return `${m}/${dd}(${WD[new Date(y,m-1,dd).getDay()]})`}
+function todayStr(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`}
+function fillRecent(box){const k=box.dataset.k,cur=state.purchase[k]||'';box.replaceChildren();const list=recentDates();const opts=list.length?list:[todayStr()];
+ for(const d of opts){const b=btn('rc',list.length?shortDate(d):'今日');b.title=d;b.setAttribute('aria-label',d+' を購入日にする');b.setAttribute('aria-pressed',String(cur===d));b.onclick=()=>setDate(k,d);box.append(b)}}
+function refreshRecent(){document.querySelectorAll('.recent').forEach(fillRecent)}
+function setDate(k,d,silent){if(d)state.purchase[k]=d;else delete state.purchase[k];if(d)pushRecent(d);if(silent)return;save();const t=document.querySelector(`.task[data-k="${k}"]`);if(t){t.querySelector('input[type=date]').value=d||'';t.querySelector('.date-print').textContent=d||'未入力'}refreshRecent()}
+/* rings */
+function makeRing(size,color){const r=(size-10)/2,c=2*Math.PI*r,ns='http://www.w3.org/2000/svg',w=size>40?8:5;const svg=document.createElementNS(ns,'svg');svg.setAttribute('width',size);svg.setAttribute('height',size);svg.setAttribute('class','ring');svg.setAttribute('aria-hidden','true');
+ const mk=cls=>{const ci=document.createElementNS(ns,'circle');ci.setAttribute('class',cls);ci.setAttribute('cx',size/2);ci.setAttribute('cy',size/2);ci.setAttribute('r',r);ci.setAttribute('fill','none');ci.setAttribute('stroke-width',w);svg.append(ci);return ci};
+ mk('bg').setAttribute('stroke','#e6edef');const fg=mk('fg');fg.setAttribute('stroke',color);fg.setAttribute('stroke-linecap','round');fg.setAttribute('transform',`rotate(-90 ${size/2} ${size/2})`);fg.setAttribute('stroke-dasharray','0 '+c);
+ let t=null;if(size>40){t=document.createElementNS(ns,'text');t.setAttribute('x',size/2);t.setAttribute('y',size/2+5);t.setAttribute('text-anchor','middle');svg.append(t)}
+ return {el:svg,set(p){fg.setAttribute('stroke-dasharray',(p>0?Math.max(c*p/100,1):0)+' '+c);fg.style.opacity=p>0?1:0;if(t)t.textContent=Math.round(p)+'%'}}}
+function setBar(span,p){span.style.width=p+'%'}
+function smooth(fn){if(!reduce&&document.startViewTransition)document.startViewTransition(fn);else fn()}
+function applyFilters(scroll){smooth(()=>{updateChips();renderList();updateTop();updateDash()});if(scroll)setTimeout(()=>$('list').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),reduce?0:220)}
+/* chips */
+function chipGroup(id,field,opts,onPick){const g=$(id);for(const [v,label,color,ct] of opts){const b=btn('chip');b.dataset.v=v;if(color){const d=el('span','dot');d.style.background=color;b.append(d)}b.append(document.createTextNode(label));if(ct!==undefined)b.append(el('span','ct',String(ct)));b.onclick=()=>onPick?onPick(v):(F[field]=(F[field]===v&&v!=='')?'':v,applyFilters(false));g.append(b)}}
+chipGroup('f-person','person',[['','両方'],['0','単身'],['1','家族']]);
+chipGroup('f-transport','transport',[['','全部'],...MODE.map((m,n)=>[String(n),m,MCOLOR[n]])]);
+chipGroup('f-status','status',[['','すべて'],['unprepared','未準備'],['unconfirmed','条件未確認']]);
+chipGroup('f-cat','cat',[['','全カテゴリー',null,items.length],...cats.map(c=>[c,c,null,items.filter(i=>i.cat===c).length])]);
+chipGroup('f-disp','disp',CURS.map(c=>[c,CUR[c].sym+' '+CUR[c].name]),v=>{UI.disp=v;saveUI();refreshMoney()});
+function updateChips(){for(const [id,v] of [['f-person',F.person],['f-transport',F.transport],['f-status',F.status],['f-cat',F.cat],['f-disp',UI.disp]])for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v===v));
+ const w=$('ratewarn');const miss=!rate(UI.disp);w.classList.toggle('hidden',!miss);if(miss)w.textContent=`${CUR[UI.disp].name}のレートが未設定のため、円で表示しています。「⚙ 為替レート」で入力してください。`;
+ const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport!=='')p.push(MODE[F.transport]);if(F.status&&!UI.shop)p.push(F.status==='unprepared'?'未準備':'条件未確認');if(F.cat)p.push(F.cat);const s=$('search').value.trim();if(s)p.push('「'+s+'」');p.push('表示 '+CUR[UI.disp].sym);$('fsum').textContent=p.join(' ・ ')}
+{const lg=$('legend');MODE.forEach((m,n)=>{const s=el('span');const d=el('span','dot');d.style.background=MCOLOR[n];s.append(d,m);lg.append(s)})}
+/* collapsibles */
+function setColl(wrap,tg,txt,chev,open,labels){wrap.classList.toggle('closed',!open);wrap.inert=!open;tg.setAttribute('aria-expanded',String(open));txt.textContent=open?labels[0]:labels[1];chev.textContent=open?'▲':'▼'}
+function setDash(open){UI.dash=open?'open':'closed';setColl($('dashwrap'),$('dashtoggle'),$('dashtxt'),$('dashchev'),open,['進捗を閉じる','進捗を開く'])}
+function setFilt(open){UI.filt=open?'open':'closed';setColl($('fwrap'),$('ftoggle'),$('ftxt'),$('fchev'),open,['閉じる','開く'])}
+$('dashtoggle').onclick=()=>{setDash(UI.dash!=='open');saveUI()};$('ftoggle').onclick=()=>{setFilt(UI.filt!=='open');saveUI()};
+function setShop(on,anim){UI.shop=on;saveUI();const f=()=>{document.body.classList.toggle('shop',on);$('shopbtn').setAttribute('aria-pressed',String(on));$('shopbtn').textContent=on?'✕ 通常表示に戻る':'🛒 買い出しモード';$('title').textContent=on?'🛒 買い出しリスト':'ドイツ赴任｜持参品チェックリスト';renderAll()};anim?smooth(f):f();if(anim)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+$('shopbtn').onclick=()=>setShop(!UI.shop,true);
+/* top bar */
+function scopeText(){const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport!=='')p.push(MODE[F.transport]);if(F.cat)p.push(F.cat);const s=$('search').value.trim();if(s)p.push('「'+s+'」');return p.length?p.join('・'):'全品目'}
+function updateTop(){let n=0,d=0,cn=0,cd=0;const keys=[];for(const i of items){if(F.cat&&i.cat!==F.cat)continue;if(!textMatch(i))continue;const ts=i.tasks.filter(matches);if(!ts.length)continue;n+=ts.length;for(const t of ts){keys.push(key(i,t));if(ready(i,t))d++}if(i.conditional){cn++;if(state.confirm[i.id])cd++}}
+ const s=sumYen(keys);const parts=[document.createTextNode('表示条件：'),el('b','',scopeText())];if(s.n)parts.push(el('span','tspend',money(s.total)));
+ $('tscope').replaceChildren(...parts);setBar($('tprep'),pct(d,n));$('tprepv').textContent=`${d}/${n}`;setBar($('tconf'),pct(cd,cn));$('tconfv').textContent=`${cd}/${cn}`}
+/* dashboard */
+const D={};
+function buildDash(){D.rp=makeRing(74,'var(--accent)');D.rc=makeRing(74,'var(--good)');$('ringPrep').append(D.rp.el);$('ringConf').append(D.rc.el);
+ const m=$('matrix');m.append(el('div'));MODE.forEach((x,n)=>{const h=el('div','mh');const d=el('span','dot');d.style.background=MCOLOR[n];h.append(d,x);m.append(h)});D.cells=[];
+ PERSON.forEach((pp,pi)=>{m.append(el('div','mh row',pp));MODE.forEach((x,mi)=>{const r=pi*4+mi,a=all.filter(({t})=>t.route===r);const b=btn('cell');b.style.setProperty('--c',MCOLOR[mi]);
+  if(!a.length){b.disabled=true;b.textContent='割当なし';m.append(b);return}
+  const nn=el('div','n'),bar=el('div','bar'),sp=el('span');bar.append(sp);b.append(nn,bar);m.append(b);D.cells.push({b,nn,sp,a,r,pi,mi});
+  b.onclick=()=>{const act=F.person===String(pi)&&F.transport===String(mi);F.person=act?'':String(pi);F.transport=act?'':String(mi);applyFilters(!act)}})});
+ D.cats=[];const cb=$('catbars');for(const c of cats){const a=all.filter(({i})=>i.cat===c);const b=btn('catrow');b.append(el('span','',c));const bar=el('div','bar'),sp=el('span');bar.append(sp);const v=el('span','v');b.append(bar,v);b.onclick=()=>{const act=F.cat===c;F.cat=act?'':c;applyFilters(!act)};cb.append(b);D.cats.push({b,sp,v,a,c})}
+ D.stack=MODE.map((m,n)=>{const i=el('i');i.style.background=MCOLOR[n];i.style.flexGrow=0;$('spendstack').append(i);return i});
+ D.slist=MODE.map((m,n)=>{const d=el('span','dot');d.style.background=MCOLOR[n];const l=el('span','',m),v=el('span','v');$('spendlist').append(d,l,v);return v})}
+function updateDash(){const p=all.filter(({i,t})=>ready(i,t)).length,req=items.filter(i=>i.conditional),c=req.filter(i=>state.confirm[i.id]).length;
+ D.rp.set(pct(p,all.length));D.rc.set(pct(c,req.length));
+ $('prepared').replaceChildren(document.createTextNode(p),el('small','',' / '+all.length+' 割当'));$('confirmed').replaceChildren(document.createTextNode(c),el('small','',' / '+req.length+' 品目'));
+ for(const x of D.cells){const d=x.a.filter(({i,t})=>ready(i,t)).length,act=F.person===String(x.pi)&&F.transport===String(x.mi);x.b.classList.toggle('active',act);x.b.setAttribute('aria-pressed',String(act));x.b.setAttribute('aria-label',`${routes[x.r]} 準備 ${d} / ${x.a.length}`);x.b.title=`${routes[x.r]}：準備 ${d} / ${x.a.length}（${ratio(d,x.a.length)}%）`;x.nn.replaceChildren(document.createTextNode(d),el('small','',' / '+x.a.length));setBar(x.sp,pct(d,x.a.length))}
+ for(const x of D.cats){const d=x.a.filter(({i,t})=>ready(i,t)).length;x.b.classList.toggle('active',F.cat===x.c);x.b.setAttribute('aria-pressed',String(F.cat===x.c));x.b.title=`${x.c}：準備 ${d} / ${x.a.length}（${ratio(d,x.a.length)}%）`;setBar(x.sp,pct(d,x.a.length));x.v.textContent=`${d}/${x.a.length}`}
+ const tot=sumYen(Object.keys(state.price));$('spendtotal').textContent=money(tot.total);$('spendsub').textContent=tot.n?`${tot.n}件の入力（${CUR[dispCur()].name}表示）`:'まだ金額の入力はありません';
+ MODE.forEach((m,n)=>{const s=sumYen(all.filter(({t})=>t.route%4===n).map(({i,t})=>key(i,t)));D.stack[n].style.flexGrow=s.total;D.slist[n].textContent=money(s.total)})}
+/* normal list */
+let cardMap=new Map(),catHeads=new Map();
+function catStats(c){let n=0,d=0;for(const i of items){if(i.cat!==c||!textMatch(i))continue;for(const t of i.tasks)if(matches(t)){n++;if(ready(i,t))d++}}return {n,d}}
+function updateCatHead(c){const h=catHeads.get(c);if(!h)return;const s=catStats(c);if(h.ring)h.ring.set(pct(s.d,s.n));h.stat.textContent=UI.shop?'':`${h.count}品目・準備 ${s.d}/${s.n}`}
+function cbox(label,checked,aria,onChange,cls){const l=el('label',cls);const c=el('input');c.type='checkbox';c.checked=checked;c.setAttribute('aria-label',aria);const t=el('span','t',label);c.addEventListener('change',()=>onChange(c.checked));l.append(c,t);return l}
+function afterChange(i){save();updateCardState(i);updateCatHead(i.cat);updateTop();updateDash()}
+function qtySumText(i){const parts=[];for(const [p,lab] of [['0','単身'],['1','家族']]){if(F.person!==''&&F.person!==p)continue;const ts=i.tasks.filter(t=>String(Math.floor(t.route/4))===p);if(!ts.length&&F.person==='')continue;parts.push([lab,ts.length?qty(sumQ(i,ts),i.unit):'—'])}return parts}
+function updateCardState(i){const card=cardMap.get(i.id);if(!card)return;const nReady=i.tasks.filter(t=>ready(i,t)).length,conf=!!state.confirm[i.id],confOK=!i.conditional||conf,done=nReady===i.tasks.length&&confOK;
+ card.classList.toggle('complete',done);card.classList.toggle('partial',!done&&(nReady>0||(i.conditional&&conf)));
+ const b=card.querySelector('.badge.st');b.className='badge st '+(done?'ok':'prog');b.textContent=done?'✓ 完了':`準備 ${nReady}/${i.tasks.length}`;
+ const s=sumYen(i.tasks.map(t=>key(i,t))),mb=card.querySelector('.badge.money');mb.textContent=s.n?money(s.total):'';mb.classList.toggle('hidden',!s.n);
+ const qs=card.querySelector('.qtysum');qs.replaceChildren();qtySumText(i).forEach(([l,v],n)=>{if(n)qs.append(' ／ ');qs.append(l+' ',el('b','',v))});
+ const cl=card.querySelector('.confirm');if(cl){cl.classList.toggle('on',conf);cl.querySelector('.t').textContent=conf?'条件確認済':'⚠ 条件確認'}
+ card.querySelectorAll('.segs i').forEach((sg,n)=>{const t=i.tasks[n],r=ready(i,t);sg.classList.toggle('on',r);sg.title=routes[t.route]+(r?'：準備済':'：未準備')});
+ card.querySelectorAll('.task').forEach(t=>{const k=t.dataset.k;t.classList.toggle('done',!!state.prep[k]);const ch=t.querySelector('.convh'),p=state.price[k];ch.textContent=p!==undefined&&dispCur()!=='JPY'?'≈ '+money(p):''})}
+function buildTask(i,t){const k=key(i,t),task=el('div','task');task.dataset.k=k;task.style.setProperty('--c',MCOLOR[t.route%4]);
+ const r1=el('div','trow'),lbl=el('div','tlabel');const d=el('span','dot');d.style.background=MCOLOR[t.route%4];lbl.append(d,el('span','who',PERSON[Math.floor(t.route/4)]),el('b','',MODE[t.route%4]));
+ const qin=el('div','qin'),qi=el('input');qi.type='number';qi.min='0';qi.step='any';qi.inputMode='decimal';qi.setAttribute('aria-label',i.name+' '+routes[t.route]+' 数量（'+i.unit+'）');const ev=effQ(i,t);qi.value=ev===null?'':String(ev);qi.placeholder='要確定';qin.append(qi,el('span','u',i.unit));r1.append(lbl,qin);
+ const qdef=el('div','qdef');
+ function paintQ(){const ch=k in state.qty;qin.classList.toggle('changed',ch);qdef.replaceChildren();if(ch){qdef.append(`当初 ${qty(t.q,i.unit)}`);const rb=btn('','元に戻す');rb.setAttribute('aria-label',i.name+' '+routes[t.route]+' 数量を元に戻す');rb.onclick=()=>{delete state.qty[k];qi.value=t.q===null?'':String(t.q);paintQ();afterChange(i)};qdef.append(rb)}qdef.classList.toggle('hidden',!ch)}
+ qi.addEventListener('input',()=>{const v=qi.value.trim(),n=Number(v);if(v===''){if(t.q===null)delete state.qty[k];else state.qty[k]=0}else if(isFinite(n)&&n>=0){if(n===t.q)delete state.qty[k];else state.qty[k]=n}else return;paintQ();afterChange(i)});qi.addEventListener('change',()=>{if(qi.value.trim()===''&&t.q!==null)qi.value='0'});paintQ();task._paintQ=paintQ;task._ap=null;
+ const fd=el('div','field');const dt=el('input');dt.type='date';dt.setAttribute('aria-label',i.name+' '+routes[t.route]+' 購入日');dt.value=state.purchase[k]||'';dt.addEventListener('change',()=>setDate(k,dt.value));
+ const rb=el('div','recent');rb.dataset.k=k;fillRecent(rb);const fr=el('div','fr');fr.append(rb,dt,el('span','purchase-print date-print',dt.value||'未入力'));fd.append(el('span','flabel','購入日'),fr);
+ const fm=el('div','field');const yen=el('label','yen','¥');const am=el('input','amt');am.type='number';am.min='0';am.step='1';am.inputMode='numeric';am.placeholder='0';am.setAttribute('aria-label',i.name+' '+routes[t.route]+' 購入金額（円）');
+ const p=state.price[k];if(p!==undefined)am.value=String(p);const ap=el('span','amt-print',p!==undefined?fmtC(p,'JPY'):'');yen.append(am);task._ap=ap;
+ am.addEventListener('input',()=>{const v=am.value.trim(),n=Number(v);if(v===''||!isFinite(n)||n<0)delete state.price[k];else state.price[k]=n;ap.textContent=state.price[k]!==undefined?fmtC(n,'JPY'):'';afterChange(i)});
+ const fr2=el('div','fr');fr2.append(el('span','convh'),yen,ap);fm.append(el('span','flabel','金額（円）'),fr2);
+ const ck=cbox('準備済',ready(i,t),i.name+' '+routes[t.route]+' 準備済',v=>{state.prep[k]=v;afterChange(i)},'bigcheck');
+ task.append(r1,qdef,fd,fm,ck);return task}
+function buildCard(i,ts){const card=el('article','item');card.dataset.id=i.id;
+ const head=el('div','itemhead'),left=el('div','ihl');const nm=el('div','itemname');nm.append(el('span','num',String(i.id).padStart(3,'0')),document.createTextNode(i.name));
+ const bd=el('div','badges');bd.append(el('span','badge st'),el('span','badge money hidden'));left.append(nm,el('div','qtysum'),bd);head.append(left);
+ if(i.conditional)head.append(cbox('',!!state.confirm[i.id],i.name+' 条件確認済',v=>{state.confirm[i.id]=v;afterChange(i)},'confirm'));
+ card.append(head);
+ const segs=el('div','segs');segs.setAttribute('aria-hidden','true');for(const t of i.tasks){const s=el('i');s.style.setProperty('--c',MCOLOR[t.route%4]);segs.append(s)}card.append(segs);
+ const note=el('p','note'+(i.conditional?'':' normal'));note.append(el('b','',i.rule),document.createTextNode(i.note));card.append(note);
+ const tasks=el('div','tasks');for(const t of ts)tasks.append(buildTask(i,t));card.append(tasks);
+ const memo=el('input','memo');memo.type='text';memo.placeholder='メモ（商品名・確認結果など）';memo.setAttribute('aria-label',i.name+' メモ');memo.value=state.memo[i.id]||'';memo.addEventListener('input',()=>{state.memo[i.id]=memo.value;save()});card.append(memo);
+ cardMap.set(i.id,card);updateCardState(i);return card}
+function renderNormal(root){let visible=0,taskCount=0;const st=F.status;
+ for(const c of cats){if(F.cat&&F.cat!==c)continue;const section=el('section','catsec');let count=0;
+  for(const i of items){if(i.cat!==c||!textMatch(i))continue;if(st==='unconfirmed'&&(!i.conditional||state.confirm[i.id]))continue;
+   const ts=i.tasks.filter(t=>matches(t)&&(st!=='unprepared'||!ready(i,t)));if(!ts.length)continue;count++;visible++;taskCount+=ts.length;section.append(buildCard(i,ts))}
+  if(count){const h=el('div','category');const ring=makeRing(30,'var(--accent)'),stat=el('span','muted');h.append(ring.el,el('h2','',c),stat);section.prepend(h);root.append(section);catHeads.set(c,{ring,stat,count});updateCatHead(c)}}
+ $('count').textContent=`表示：${visible} / ${items.length}品目・${taskCount}輸送割当`+(st?'（チェックした行は、絞り込みを変えるまで表示されたままです）':'');
+ if(!visible)root.append(el('div','empty','条件に一致する品目はありません。'))}
+/* shopping list */
+function scopeTasks(i){return i.tasks.filter(matches)}
+function shopRow(i,keys,isDone){const row=el('div','srow'+(isDone?' done':''));row.dataset.id=i.id;row._keys=keys;
+ const tasks=keys.map(k=>i.tasks.find(t=>key(i,t)===k));const total=sumQ(i,tasks);
+ const info=el('div','sinfo');info.append(el('div','sname',i.name));
+ const br=tasks.map(t=>(F.person===''?PERSON[Math.floor(t.route/4)]+'・':'')+MODE[t.route%4]+' '+qty(effQ(i,t),i.unit)).join(' ／ ');if(tasks.length>1||F.person===''||F.transport==='')info.append(el('div','sbreak',br));
+ const q=el('div','sqty'+(total===null?' unknown':''));if(total===null)q.textContent='要確定';else{q.append((+total.toFixed(3)).toLocaleString('ja-JP'),el('small','',i.unit))}
+ const b=btn('sbtn','✓');b.setAttribute('aria-pressed',String(isDone));b.setAttribute('aria-label',i.name+' 購入済');
+ b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';const td=todayStr();for(const k of keys){state.prep[k]=on;if(on&&!state.purchase[k])setDate(k,td,true)}b.setAttribute('aria-pressed',String(on));row.classList.toggle('done',on);save();updateTop();updateDash();updateShopCount()};
+ row.append(info,q,b);return row}
+function updateShopCount(){const rows=[...document.querySelectorAll('#list .srow')],left=rows.filter(r=>!r.classList.contains('done')).length;$('count').textContent=`買うもの：残り ${left}品目`+(rows.length-left?`（今チェックした ${rows.length-left}品目は、表示を切り替えるまでここに残ります）`:'')}
+function renderShop(root){const done=[];let n=0;
+ for(const c of cats){if(F.cat&&F.cat!==c)continue;const sec=el('section','shopcat');let cnt=0;
+  for(const i of items){if(i.cat!==c||!textMatch(i))continue;const ts=scopeTasks(i);if(!ts.length)continue;const rem=ts.filter(t=>!ready(i,t));
+   if(rem.length){sec.append(shopRow(i,rem.map(t=>key(i,t)),false));cnt++;n++}else done.push([i,ts.map(t=>key(i,t))])}
+  if(cnt){const h=el('h2');h.append(el('span','',c),el('span','',cnt+'品目'));sec.prepend(h);root.append(sec)}}
+ if(!n)root.append(el('div','shopempty','🎉 この条件で買うものはありません'));
+ if(done.length){const d=el('details','sdone');d.append(el('summary','',`購入済み（${done.length}品目）`));for(const [i,k] of done)d.append(shopRow(i,k,true));root.append(d)}
+ updateShopCount()}
+function renderList(){const root=$('list');root.replaceChildren();cardMap=new Map();catHeads=new Map();UI.shop?renderShop(root):renderNormal(root)}
+function refreshFromRemote(){const ae=document.activeElement;const byId=new Map(items.map(i=>[i.id,i]));
+ if(UI.shop){document.querySelectorAll('#list .srow').forEach(r=>{const on=r._keys.every(k=>state.prep[k]);r.classList.toggle('done',on);r.querySelector('.sbtn').setAttribute('aria-pressed',String(on))});updateShopCount()}
+ else for(const [id,card] of cardMap){const i=byId.get(id);
+  const cf=card.querySelector('.confirm input');if(cf)cf.checked=!!state.confirm[id];
+  card.querySelectorAll('.task').forEach(t=>{const k=t.dataset.k,tk=i.tasks.find(x=>key(i,x)===k);
+   t.querySelector('.bigcheck input').checked=!!state.prep[k];
+   const qi=t.querySelector('.qin input');if(qi!==ae){const v=effQ(i,tk);qi.value=v===null?'':String(v)}t._paintQ();
+   const dt=t.querySelector('input[type=date]');if(dt!==ae){dt.value=state.purchase[k]||''}t.querySelector('.date-print').textContent=state.purchase[k]||'未入力';
+   const am=t.querySelector('input.amt');if(am!==ae)am.value=state.price[k]!==undefined?String(state.price[k]):'';t._ap.textContent=state.price[k]!==undefined?fmtC(state.price[k],'JPY'):''});
+  const mm=card.querySelector('.memo');if(mm!==ae)mm.value=state.memo[id]||'';
+  updateCardState(i)}
+ for(const c of catHeads.keys())updateCatHead(c);refreshRecent();updateChips();updateTop();updateDash()}
+function renderAll(){updateChips();renderList();updateTop();updateDash()}
+function refreshMoney(){updateChips();for(const i of items)updateCardState(i);updateTop();updateDash()}
+let sTimer;$('search').addEventListener('input',()=>{clearTimeout(sTimer);sTimer=setTimeout(renderAll,150)});
+$('clear').onclick=()=>{$('search').value='';for(const k in F)F[k]='';applyFilters(false)};
+/* settings */
+$('settings').onclick=()=>{$('rUSD').value=state.settings.usd??'';$('rEUR').value=state.settings.eur??'';$('setDlg').showModal()};
+$('setDlg').addEventListener('close',()=>{if($('setDlg').returnValue!=='save')return;const u=Number($('rUSD').value),e=Number($('rEUR').value);state.settings.usd=$('rUSD').value!==''&&u>0?u:null;state.settings.eur=$('rEUR').value!==''&&e>0?e:null;save();refreshMoney()});
+/* export / import */
+$('backup').onclick=()=>{const blob=new Blob([JSON.stringify({version:6,...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=`ドイツ赴任_チェック記録_${todayStr()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+let pending=null;
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;pending=normalize(JSON.parse(await f.text()));const n=o=>Object.keys(o).length;const ul=el('ul');
+ for(const [l,v] of [['準備済',Object.values(pending.prep).filter(Boolean).length],['条件確認済',Object.values(pending.confirm).filter(Boolean).length],['数量の変更',n(pending.qty)],['購入日',n(pending.purchase)],['金額',n(pending.price)],['メモ',Object.values(pending.memo).filter(Boolean).length]])ul.append(el('li','',`${l}：${v}件`));
+ $('impSummary').replaceChildren(el('p','muted',`「${f.name}」の内容`),ul);$('impDlg').showModal()}catch(e){alert('保存データを読み込めませんでした。JSON形式のエクスポートファイルを選んでください。')}finally{$('file').value=''}};
+$('impDlg').addEventListener('close',()=>{const v=$('impDlg').returnValue;if(!pending||(v!=='replace'&&v!=='merge')){pending=null;return}
+ if(v==='replace')state=pending;else{for(const k of SECTIONS)Object.assign(state[k],pending[k]);const s=pending.settings;if(s.usd)state.settings.usd=s.usd;if(s.eur)state.settings.eur=s.eur}
+ pending=null;save();smooth(renderAll)});
+$('reset').onclick=()=>{if(confirm('全チェック・数量変更・購入日・金額・メモを消去しますか？\n同期している家族の端末からも消えます。（為替レートは残ります）')){const st=state.settings;state=blank();state.settings=st;save();smooth(renderAll)}};
+{const used=new Set(all.map(x=>x.t.route)).size;$('headline').textContent=`${items.length}品目 / 単身赴任・家族渡航 / ${used}輸送区分（${all.length}割当）`;}
+buildDash();setDash(UI.dash==='open');setFilt(UI.filt==='open');save();setShop(UI.shop,false);
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getDatabase,ref,onValue,update} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+const firebaseConfig={apiKey:"AIzaSyD3tGVn4pom-xU-7NdCrJCB-T2s2OXJPmI",authDomain:"dresden-packing.firebaseapp.com",databaseURL:"https://dresden-packing-default-rtdb.europe-west1.firebasedatabase.app",projectId:"dresden-packing",storageBucket:"dresden-packing.firebasestorage.app",messagingSenderId:"742966388018",appId:"1:742966388018:web:b5835d0321e34a174ea32b"};
+try{const app=initializeApp(firebaseConfig),db=getDatabase(app),ROOT='packing';
+ window.__sync={update(paths){update(ref(db,ROOT),paths).catch(e=>window.SyncUI.error(e))}};
+ onValue(ref(db,'.info/connected'),s=>window.SyncUI.online(s.val()===true));
+ onValue(ref(db,ROOT),s=>window.SyncUI.remote(s.val()),e=>window.SyncUI.error(e));
+}catch(e){window.SyncUI.error(e)}
+</script></body></html>
