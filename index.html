@@ -117,6 +117,32 @@ dialog[open]{animation:pop .2s ease}dialog::backdrop{background:rgba(23,46,59,.3
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
 /* ===== v6 ===== */
+.rulesbtn{border:1px solid #cbd6dc;background:white;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}.rulesbtn:hover{border-color:var(--accent)}
+dialog.drawer{max-width:min(760px,100vw);width:100%;height:min(92vh,100%);max-height:100vh}
+dialog.drawer[open]{display:flex;flex-direction:column}
+.rhead{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}.rhead h2{margin:0;font-size:18px;flex:1}.rclose{border:1px solid #cbd6dc;background:white;border-radius:999px;min-width:44px;height:40px;font-size:14px;padding:0 14px}
+.rnav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);justify-content:flex-end}
+.rnav button{border:1px solid #cbd6dc;background:white;border-radius:999px;padding:5px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.rbody{overflow:auto;padding:4px 16px 24px;flex:1;scroll-behavior:smooth}
+.rsec{margin-top:18px;scroll-margin-top:8px}.rsec>h3{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.rsub{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.tag.ng{background:#fde8e8;color:#9b2526}.tag.lim{background:var(--warn-soft);color:var(--warn-ink)}.tag.tax{background:#eef3fb;color:#1f4f8a}
+.tag.air{background:#e3f7f2;color:#00684f}.tag.sea{background:#e6ebf4;color:#0e3d7e}
+.rlist{display:grid;gap:6px}
+.ritem{display:grid;grid-template-columns:minmax(7.5em,30%) 1fr;gap:4px 12px;background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px}
+.ritem .k{font-weight:700}.ritem .v{line-height:1.6}.ritem .v small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.ritem.ng{border-left:4px solid #dc3c3d}.ritem.lim{border-left:4px solid var(--warn)}.ritem.tax{border-left:4px solid var(--t0)}
+.rnote{font-size:13px;line-height:1.6;background:#fff6f6;border:1px solid #f3cccc;color:#7a2020;border-radius:8px;padding:8px 12px;margin-top:8px;font-weight:700}
+.rnote.info{background:#f6f8f9;border-color:var(--line);color:var(--muted);font-weight:400}
+.rsrc{font-size:12px;color:var(--muted);margin-top:22px}
+.rfoot{display:flex;justify-content:flex-end;padding:10px 16px;border-top:1px solid var(--line)}
+mark{background:#fff0b3;border-radius:2px;padding:0 1px}
+@media(max-width:680px){dialog.drawer{height:100%;max-height:100%;border-radius:0;max-width:100vw}.ritem{grid-template-columns:1fr}.rulesbtn{order:5;padding:4px 10px;font-size:12px}}
+@media print{dialog.drawer{display:none!important}}
+.toggle .short{display:none}.topin .tmeter{min-width:140px;flex:1 1 150px}.topin .tscope{flex:1 1 120px}
+@media(max-width:680px){.toggle #dashtxt{display:none}.toggle .short{display:inline}.syncst .stxt{display:none}.syncst.err .stxt{display:inline}.topin .tmeter{flex:1 1 calc(50% - 8px)}.topin .tscope{flex:1 1 0}.rulesbtn,.shopbtn,.toggle{padding:4px 9px;font-size:12px}}
+
 .syncst{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap}.syncst i{width:8px;height:8px;border-radius:50%;background:#b9c7ce;display:inline-block}.syncst.on i{background:var(--good)}.syncst.on{color:var(--good-ink)}.syncst.err i{background:#dc3c3d}.syncst.err{color:#8f382e}
 @media(max-width:680px){.syncst{order:3}}
 .fpanel{background:white;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
@@ -166,11 +192,11 @@ details.sdone{margin-top:22px}details.sdone summary{cursor:pointer;font-size:14p
 @media print{.bigcheck input,.qdef button{display:none}.fpanel{display:none!important}}
 </style></head><body>
 <div class="topbar"><div class="topin">
-<span class="syncst" id="syncst" role="status"><i></i><span>接続中…</span></span><div class="tscope" id="tscope"></div>
+<span class="syncst" id="syncst" role="status"><i></i><span class="stxt">接続中…</span></span><div class="tscope" id="tscope"></div>
 <div class="tmeter" title="表示条件の範囲で、準備済の輸送割当の割合"><span class="lbl">準備</span><div class="bar"><span id="tprep"></span></div><span class="val" id="tprepv"></span></div>
 <div class="tmeter cm" title="表示条件の範囲で、条件確認済の要確認品の割合"><span class="lbl">確認</span><div class="bar conf"><span id="tconf"></span></div><span class="val" id="tconfv"></span></div>
-<button class="toggle" id="dashtoggle" aria-controls="dashwrap" aria-expanded="true"><span id="dashtxt">進捗を閉じる</span> <span class="chev" id="dashchev" aria-hidden="true">▲</span></button>
-<button class="shopbtn" id="shopbtn" aria-pressed="false">🛒 買い出しモード</button>
+<button class="toggle" id="dashtoggle" aria-controls="dashwrap" aria-expanded="true"><span id="dashtxt">進捗を閉じる</span><span class="short">進捗</span> <span class="chev" id="dashchev" aria-hidden="true">▲</span></button>
+<button class="rulesbtn" id="rulesbtn" aria-haspopup="dialog">📋 ルール</button><button class="shopbtn" id="shopbtn" aria-pressed="false">🛒 買い出し</button>
 </div></div>
 <main>
 <header><div><div class="eyebrow">GERMANY RELOCATION · 2027</div><h1 id="title">ドイツ赴任｜持参品チェックリスト</h1><p class="muted" id="headline"></p><div id="storage" role="status" class="muted"></div></div>
@@ -186,7 +212,7 @@ details.sdone{margin-top:22px}details.sdone summary{cursor:pointer;font-size:14p
 <div class="card"><h3>カテゴリー別の準備状況　<span style="font-weight:400">（押すとそのカテゴリーだけ表示）</span></h3><div class="catgrid" id="catbars"></div></div>
 </section>
 </div></div>
-<div class="notice"><span>航空便：引っ越し日＋25日 ／ 船便：＋80日。輸送割当は暫定案です。原材料・危険物・医薬品などの条件を確認してから梱包してください。</span><span class="legend" id="legend"></span></div>
+<div class="notice"><span>航空便：引っ越し日＋25日 ／ 船便：＋80日。輸送割当は暫定案です。原材料・危険物・医薬品などの条件を確認してから梱包してください。<button class="rulesbtn" type="button" onclick="openRules()" style="margin-left:6px">📋 引越業者のルールを見る</button></span><span class="legend" id="legend"></span></div>
 <section class="fpanel" aria-label="絞り込み">
 <div class="fhead"><h2>絞り込み・表示</h2><div class="fsum" id="fsum"></div><button class="toggle" id="ftoggle" aria-controls="fwrap" aria-expanded="true"><span id="ftxt">閉じる</span> <span class="chev" id="fchev" aria-hidden="true">▲</span></button></div>
 <div id="fwrap" class="collapse"><div><div class="filters">
@@ -203,6 +229,94 @@ details.sdone{margin-top:22px}details.sdone summary{cursor:pointer;font-size:14p
 <section id="list"></section>
 <div class="foot"><p class="muted">チェック・数量・購入日・金額・メモ・為替レートは、Firebaseで家族の端末とリアルタイムに同期され、この端末にも保存されます。絞り込み・表示通貨・買い出しモードなどの表示設定は端末ごとです。念のための保管にはエクスポートを利用してください。元のExcelには自動反映されません。</p><button id="reset" class="danger">全チェック・数量変更・購入日・金額・メモを初期化（家族の端末からも消えます）</button></div>
 </main>
+<dialog id="rulesDlg" class="drawer" aria-labelledby="rulesTitle">
+<div class="rhead"><h2 id="rulesTitle">📋 引越荷物のルール</h2><button class="rclose" id="rulesClose" aria-label="閉じる">✕ 閉じる</button></div>
+<div class="rnav"><button data-to="r1"><span class="tag ng">⛔</span>各国共通の不可</button><button data-to="r2"><span class="tag ng">🔥</span>危険物</button><button data-to="r3"><span class="tag ng">⛔</span>ドイツの不可</button><button data-to="r4"><span class="tag lim">⚠</span>持ち込み制限</button><button data-to="r5"><span class="tag tax">¥</span>必ず課税</button></div>
+<div class="rbody" id="rulesBody">
+
+<section class="rsec" id="r1"><h3><span class="tag ng">⛔ 不可</span>各国共通で取り扱いできないもの</h3>
+<div class="rsub"><span class="tag sea">船便</span><span class="tag air">航空便</span>共通</div>
+<div class="rlist">
+<div class="ritem ng"><div class="k">貴重品、代替のきかないもの</div><div class="v">現金、パスポート、有価証券、切手、クレジットカード、信書、宝石、貴金属類、その他代替がきかないもの</div></div>
+<div class="ritem ng"><div class="k">処方薬</div><div class="v">処方箋に基づいてのみ入手できる薬<small>※市販薬であっても、購入時の箱に入っていないものは不可</small></div></div>
+<div class="ritem ng"><div class="k">政府から許可や承認が必要になるもの</div><div class="v">ドローン（部品を含む）、モデム、ルーター、マイクロスコープ、分光器、光源、ハイパースペクトルカメラ、ジャイロスコープ、弾道測定器、蛍光ランプ（蛍光灯）</div></div>
+<div class="ritem ng"><div class="k">税関が引越荷物として認めないもの</div><div class="v">電動キックボード、電動スクーター、電動立ち乗り二輪車、船舶（ゴムボート、カヤック）、航空機（パラグライダー等）など</div></div>
+<div class="ritem ng"><div class="k">一種多量のもの</div><div class="v">値札・タグ付きやオリジナルの箱入りの一種多量の品物、個人使用としては明らかに数量が多い趣味の収集品や嗜好品など</div></div>
+<div class="ritem ng"><div class="k">武器</div><div class="v">刀剣、模造刀、拳銃、模造拳銃、モデルガン（エアソフトガン含む）、クロスボウ（ボウガン）、武器、弾薬</div></div>
+<div class="ritem ng"><div class="k">植物</div><div class="v">土のついたもの、種</div></div>
+<div class="ritem ng"><div class="k">ワシントン条約該当物品</div><div class="v">動物皮革製品：ベルト・財布・バッグ・敷物など<br>楽器：ブラジリアンローズウッドを使ったギターなど、ヘビの皮革を利用した楽器（二胡・胡弓など）<br>工芸品・お土産品：象牙・象牙製品、剥製、貝・サンゴ・鳥の羽・ウナギ製品<br>漢方薬・薬・食品等：動物由来成分を含む漢方薬など</div></div>
+<div class="ritem ng"><div class="k">薬物</div><div class="v">麻薬・覚醒剤（原料を含む）、大麻、あへん、けしがら、CBD製品、吸煙具・器具、毒物</div></div>
+<div class="ritem ng"><div class="k">ポルノ製品</div><div class="v">ポルノ製品（雑誌・DVD・写真など）</div></div>
+<div class="ritem ng"><div class="k">偽造品・権利侵害品</div><div class="v">偽造品、商標権・特許権・著作権等の権利侵害物品</div></div>
+</div>
+<div class="rnote info"><b>引越荷物としての原則</b><br>通常の引越荷物は、旅具通関という簡易な手続きで輸出または輸入ができます。引越荷物とは、その国に生活の本拠を移すため入国（帰国）し、あるいは永住等の目的を持って出国する者が携帯または別送する品物のうち、本人とその家族が使用するもの及び職業上必要なもので、個人的な事情に照らし相応と認められるものと定義されています。<br>禁止品目に該当していなくても、上記条件に該当しないものは引越荷物とは認められません。<br>例：食品のみ、消耗品のみ、新品のみ、業務用機器、家庭用・趣味用問わず特殊機能または専門用途を有するもの、等。</div>
+</section>
+<section class="rsec" id="r2"><h3><span class="tag ng">🔥 危険物</span>危険物に該当する主な品目</h3>
+<div class="rsub"><span class="tag sea">船便</span><span class="tag air">航空便</span>共通</div>
+<div class="rlist">
+<div class="ritem ng"><div class="k">電池、バッテリー</div><div class="v"><b style="color:#9b2526">リチウムイオン電池・リチウム金属電池 搭載製品（電池単体、機器組み込み共に不可）</b>、燃料電池、液体バッテリー（鉛蓄電池等）<small>※リチウム電池を取り外した機器本体は受託可能。</small><small><b>リチウムイオン電池搭載製品例：</b>ワイヤレス・コードレス電化製品（スピーカー、ゲーム機器、イヤホン、ハンディファン、コードレス掃除機、電動歯ブラシ、シェーバー、ヘアアイロン等）、モバイルバッテリー、ノートPC、タブレット端末、携帯電話、スマートフォン、スマートウォッチ、デジタルカメラ、ビデオカメラ、スマートラゲッジ、電子たばこ、電動アシスト自転車</small><small><b>コイン形リチウム金属電池搭載製品例：</b>炊飯器、体重計、電子体温計、電卓、ホームベーカリー、デスクトップPC、据え置き型ゲーム機（主電源を抜いても時計や設定が保持される機能があるものは、バックアップ用として搭載されている場合があります）</small></div></div>
+<div class="ritem ng"><div class="k">スプレー缶、ボンベ類、ガス類</div><div class="v">ガスの入ったスプレー缶（エアゾール）、ガスボンベ、酸素ボンベ（空気ボンベ）、ガスシリンダー、炭酸ガスカートリッジ、消火器、ヘリウムガス、ガス式半田ごて</div></div>
+<div class="ritem ng"><div class="k">ネイルケア用品、塗料、溶剤類</div><div class="v">マニキュア、除光液、ペンキ、夜光性塗料、ニス、接着剤、ベンジン、シンナー</div></div>
+<div class="ritem ng"><div class="k">殺虫剤、農薬</div><div class="v">殺虫剤（液体、燻煙式）、農薬</div></div>
+<div class="ritem ng"><div class="k">酒類</div><div class="v">アルコール度数が70%を超えるもの<small>24%を超え70%以下：5L以下の容器に入っていれば受託可能。</small><small>24%以下：受託可能。</small></div></div>
+<div class="ritem ng"><div class="k">燃料、火薬類</div><div class="v">ガソリン、灯油、軽油、炭・活性炭、オイルライター、ガスライター、マッチ、ライター用燃料、喫煙用以外の着火具、花火、パーティ用クラッカー、発煙筒、固形燃料</div></div>
+<div class="ritem ng"><div class="k">その他</div><div class="v">オイル充填式携帯カイロ、加熱式弁当箱、タンブラー用発熱材</div></div>
+</div>
+<div class="rsub"><span class="tag air">航空便</span>のみ（上記の共通の品目に加えて）</div>
+<div class="rlist">
+<div class="ritem ng"><div class="k">化粧品類</div><div class="v"><b>ヘアケア用品：</b>ヘアスプレー、ヘアトニック、育毛剤、ヘアカラー、白髪染め、ブリーチ<br><b>スキンケア用品：</b>化粧水、洗顔フォーム、日焼け止め、サンオイル、入浴剤、バスオイル<small>※日焼け止め成分入りの乳液、美容液、クリームは航空危険物に該当。</small><small>※ノンアルコールの化粧水、洗顔フォームは受託可能。</small></div></div>
+<div class="ritem ng"><div class="k">洗剤類</div><div class="v">家庭用洗剤、漂白剤、強力カビ取り剤、洗浄液（コンタクトレンズ、入れ歯、かつら、ジュエリー、眼鏡、髭剃り用）</div></div>
+<div class="ritem ng"><div class="k">衛生用品</div><div class="v">身体・衣料・室内用スプレー（制汗、清涼、冷却、芳香、消臭、除菌、シワ取り）、マウスウォッシュ、香水、オーデコロン、アロマオイル、炭・活性炭を使用した製品（消臭剤、除湿剤、浄水用、使い捨てカイロなど）、瞬間冷却パック</div></div>
+<div class="ritem ng"><div class="k">医薬品、殺菌剤、防虫剤類</div><div class="v">消炎鎮痛・殺菌・消毒剤（液体、スプレー）、虫よけ・虫さされ・かゆみ止め薬（液体、スプレー）、防虫剤</div></div>
+<div class="ritem ng"><div class="k">家電類</div><div class="v">除湿機、除湿機能付き空気清浄機、冷蔵庫、スピーカー、500g以上のインク・トナー・カートリッジ<small>（家庭用インクジェットプリンタのカートリッジは受託可能）</small></div></div>
+<div class="ritem ng"><div class="k">その他</div><div class="v">磁石、水銀気圧・温度・医療用体温計、スキー・スノーボード用ワックス、ワックスリムーバー</div></div>
+</div>
+<p class="rnote info">※上記の品目の中には、危険物成分が入っておらずお預かり可能な製品もあります。メーカーのホームページや相談室で確認し、危険物でないことが判明した場合はお預かりが可能な場合があります。危険物でないことが確認できない限り、業者では預かれません。<br>※上記に記載がない品目でも、帰国時は発地側の規制により持ち帰れない場合があります。<br>※機内持ち込み・お預けについては、利用予定の航空会社に直接確認してください。</p>
+</section>
+<section class="rsec" id="r3"><h3><span class="tag ng">⛔ 不可</span>ドイツ向けで取り扱いできない品目</h3>
+<p class="rnote info">各国共通のものは上の「各国共通で取り扱いできないもの」「危険物」を参照。以下はドイツ（地域独特）のもの。▲は日本発の植物検疫対象品のため預かりできない品目。</p>
+<div class="rsub"><span class="tag sea">船便</span><span class="tag air">航空便</span>共通</div>
+<div class="rlist">
+<div class="ritem ng"><div class="k">植物検疫対象品 ▲</div><div class="v">香辛料</div></div>
+<div class="ritem ng"><div class="k">肉製品</div><div class="v">全ての肉製品及び肉エキスが含まれる食品</div></div>
+<div class="ritem ng"><div class="k">乳製品</div><div class="v">全て</div></div>
+<div class="ritem ng"><div class="k">卵製品</div><div class="v">卵、卵を使用している食品</div></div>
+<div class="ritem ng"><div class="k">全医薬品</div><div class="v">全て（常備薬も含めて全て不可）</div></div>
+<div class="ritem ng"><div class="k">サプリメント、ビタミン剤</div><div class="v">全て</div></div>
+</div>
+<p class="rnote info">＊船便はハンブルグ港経由とした規制です。</p>
+<div class="rsub"><span class="tag air">航空便</span>のみ</div>
+<div class="rlist">
+<div class="ritem ng"><div class="k">アルコール類</div><div class="v">酒、ウイスキー、ワイン等</div></div>
+<div class="ritem ng"><div class="k">アルコールを含む調味料</div><div class="v">みりん、料理酒など</div></div>
+<div class="ritem ng"><div class="k">香水</div><div class="v">全て</div></div>
+</div>
+<p class="rnote">※航空便は、すべての肉製品、卵、乳製品及びこれらのエキスが含まれていない乾燥食品のみ受託可能です。</p>
+</section>
+<section class="rsec" id="r4"><h3><span class="tag lim">⚠ 制限</span>持ち込みが制限される品目</h3>
+<div class="rsub"><span class="tag sea">船便</span><span class="tag air">航空便</span>共通</div>
+<div class="rlist">
+<div class="ritem lim"><div class="k">動物検疫、植物検疫を必要とするもの</div><div class="v">全て（例：植物性の畳、ブリザーブドフラワー・ドライフラワー、わら製品、塗装のされていない木材加工品（リース等））<small>※別途書類準備や事前検査が必要な場合があります。該当が疑われる品目を発送希望の場合は、必ず事前に営業担当者へ確認。</small><small>※日本への帰国時に輸入不可となる場合があるので注意。</small></div></div>
+<div class="ritem lim"><div class="k">食料品</div><div class="v"><b><span class="tag sea">船便</span></b> 輸入枠は個人が2〜3週間で消費する量（業者のMサイズ段ボール2〜3個程度）<br>・うち、全ての魚介類及び魚介エキスが含まれる食品は最大20kgまで（常温で保存できるもの）<br>・うち、米は10kgが目安<br><b><span class="tag air">航空便</span></b> 乾燥食品のみ1kg程度まで可能<small style="color:#9b2526;font-weight:700">※食料品のみでの輸送は不可。</small></div></div>
+<div class="ritem lim"><div class="k">消耗品</div><div class="v">製品に記載された標準使用量で、1か月相当の分量。<br>1回あたりの使用量が定められていないものは、税関検査の際に合理的説明が可能な使用量。<small>税関からは具体的な数量指定がなく、可否は各担当税関員の判断に委ねられています。</small></div></div>
+</div>
+<p class="rnote">※食料品は必ず検査されるため、複数の段ボール箱にばらさず、まとめて梱包する。</p>
+</section>
+<section class="rsec" id="r5"><h3><span class="tag tax">¥ 課税</span>必ず課税になる品目</h3>
+<div class="rlist">
+<div class="ritem tax"><div class="k">A. 新品は全て</div><div class="v">新品とは「税関員が、購入から6ヶ月以上経過していないと判断する品物」。コーヒー、香水、台所用品、食器、バス用品、バッグ、衣類なども新品は課税対象。<small>※未使用の贈答品も新品とみなされる。</small><small>※購入後6ヶ月以上経過していても、未開封・未使用は新品とみなされる。</small><small>よく問い合わせがある新品の品物：変圧器、ゴルフセット、和服、ブランド物のバッグ、靴、自転車（検査対象となりやすい。正確に申告）</small></div></div>
+<div class="ritem tax"><div class="k">B. タバコ、酒類（料理酒、みりん含む）</div><div class="v">輸入には引越荷物とは別に、追加の手続きが必要。高額な費用が発生し、開梱検査等により通関手続きに通常より1〜2週間程度かかる。持っていくか検討すること。</div></div>
+<div class="ritem tax"><div class="k">C. 高額な新品の電化製品</div><div class="v">テレビ、ステレオ、パソコン、カメラ、炊飯器、電子ピアノ等で、購入6ヶ月以上経過していないもの。</div></div>
+<div class="ritem tax"><div class="k">D. 新品のゴルフセット</div><div class="v">—</div></div>
+<div class="ritem tax"><div class="k">E. 変圧器</div><div class="v">税関当局では渡独に際して購入した物と考えられているため、必ず新品・中古の区別を申告。</div></div>
+<div class="ritem tax"><div class="k">F. 税関検査の結果、新品と判断された品物</div><div class="v">領収書がなく、半年以上前に購入したことを証明できない品物。</div></div>
+</div>
+<p class="rnote info">新品・新品に見える物は、購入日がわかる領収書を保管しておくと安心です（このアプリの購入日欄も記録に使えます）。</p>
+</section>
+<p class="rsrc">出典：引越業者の資料「各国共通でお取り扱いできないもの」（更新月 202611）、「危険物に該当する主な品目」（更新月 202609）、ドイツ向け資料「3. 引越荷物としてお取り扱いできない品目」〜「5. 必ず課税になる品目」（1〜2/8ページ）を書き起こしたもの。最新の条件は営業担当者に確認してください。</p>
+</div>
+<div class="rfoot"><button class="rclose" id="rulesClose2">✕ 閉じる</button></div>
+</dialog>
 <dialog id="setDlg" aria-labelledby="setTitle"><form method="dialog" class="dlg">
 <h2 id="setTitle">為替レート</h2>
 <div class="row"><span>1 ドル ＝</span><input type="number" id="rUSD" min="0" step="0.01" inputmode="decimal" placeholder="例：150"> 円</div>
@@ -254,7 +368,7 @@ function pushDiff(){diffTimer=null;if(!window.__sync||!synced)return;const up={}
  for(const r of ['usd','eur'])if(nv(synced.settings[r])!==nv(state.settings[r]))up['settings/'+r]=nv(state.settings[r]);
  if(Object.keys(up).length){window.__sync.update(up);synced=clone(state)}}
 function save(){saveLocal();if(synced&&!diffTimer)diffTimer=setTimeout(pushDiff,0)}
-function setSync(cls,txt){const e=$('syncst');e.className='syncst '+cls;e.lastChild.textContent=txt}
+function setSync(cls,txt){const e=$('syncst');e.className='syncst '+cls;e.lastChild.textContent=txt;e.title=txt}
 window.SyncUI={
  online(on){if(synced)setSync(on?'on':'',on?'同期中':'オフライン（再接続で送信）')},
  error(e){console.error(e);setSync('err','同期エラー')},
@@ -314,7 +428,7 @@ function setColl(wrap,tg,txt,chev,open,labels){wrap.classList.toggle('closed',!o
 function setDash(open){UI.dash=open?'open':'closed';setColl($('dashwrap'),$('dashtoggle'),$('dashtxt'),$('dashchev'),open,['進捗を閉じる','進捗を開く'])}
 function setFilt(open){UI.filt=open?'open':'closed';setColl($('fwrap'),$('ftoggle'),$('ftxt'),$('fchev'),open,['閉じる','開く'])}
 $('dashtoggle').onclick=()=>{setDash(UI.dash!=='open');saveUI()};$('ftoggle').onclick=()=>{setFilt(UI.filt!=='open');saveUI()};
-function setShop(on,anim){UI.shop=on;saveUI();const f=()=>{document.body.classList.toggle('shop',on);$('shopbtn').setAttribute('aria-pressed',String(on));$('shopbtn').textContent=on?'✕ 通常表示に戻る':'🛒 買い出しモード';$('title').textContent=on?'🛒 買い出しリスト':'ドイツ赴任｜持参品チェックリスト';renderAll()};anim?smooth(f):f();if(anim)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function setShop(on,anim){UI.shop=on;saveUI();const f=()=>{document.body.classList.toggle('shop',on);$('shopbtn').setAttribute('aria-pressed',String(on));$('shopbtn').textContent=on?'✕ 通常表示':'🛒 買い出し';$('title').textContent=on?'🛒 買い出しリスト':'ドイツ赴任｜持参品チェックリスト';renderAll()};anim?smooth(f):f();if(anim)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 $('shopbtn').onclick=()=>setShop(!UI.shop,true);
 /* top bar */
 function scopeText(){const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport!=='')p.push(MODE[F.transport]);if(F.cat)p.push(F.cat);const s=$('search').value.trim();if(s)p.push('「'+s+'」');return p.length?p.join('・'):'全品目'}
@@ -421,6 +535,12 @@ function renderAll(){updateChips();renderList();updateTop();updateDash()}
 function refreshMoney(){updateChips();for(const i of items)updateCardState(i);updateTop();updateDash()}
 let sTimer;$('search').addEventListener('input',()=>{clearTimeout(sTimer);sTimer=setTimeout(renderAll,150)});
 $('clear').onclick=()=>{$('search').value='';for(const k in F)F[k]='';applyFilters(false)};
+
+/* rules */
+function openRules(){const d=$('rulesDlg');if(!d.open)d.showModal();$('rulesBody').scrollTop=0}
+$('rulesbtn').onclick=openRules;$('rulesClose').onclick=$('rulesClose2').onclick=()=>$('rulesDlg').close();
+$('rulesDlg').addEventListener('click',e=>{if(e.target===$('rulesDlg'))$('rulesDlg').close()});
+document.querySelectorAll('.rnav button').forEach(b=>b.onclick=()=>{const t=$(b.dataset.to);$('rulesBody').scrollTo({top:t.offsetTop-$('rulesBody').offsetTop-4,behavior:reduce?'auto':'smooth'})});
 /* settings */
 $('settings').onclick=()=>{$('rUSD').value=state.settings.usd??'';$('rEUR').value=state.settings.eur??'';$('setDlg').showModal()};
 $('setDlg').addEventListener('close',()=>{if($('setDlg').returnValue!=='save')return;const u=Number($('rUSD').value),e=Number($('rEUR').value);state.settings.usd=$('rUSD').value!==''&&u>0?u:null;state.settings.eur=$('rEUR').value!==''&&e>0?e:null;save();refreshMoney()});
