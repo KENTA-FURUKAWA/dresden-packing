@@ -116,6 +116,14 @@ dialog[open]{animation:pop .2s ease}dialog::backdrop{background:rgba(23,46,59,.3
 .amt-print{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
+/* ===== v10 ===== */
+.tacts{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+.skipcheck{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px 6px 10px;border:1.5px dashed #cbd6dc;border-radius:999px;background:white;font-size:13px;color:var(--muted);cursor:pointer;transition:background .2s,border-color .2s,color .2s}.skipcheck input{width:20px;height:20px;accent-color:#6b7b85}
+.task.skip{background:#f2f4f5;border-top-color:#b9c7ce}.task.skip .tlabel,.task.skip .qin input,.task.skip .qin .u{text-decoration:line-through;color:var(--muted)}.task.skip .field,.task.skip .qdef{opacity:.45}
+.task.skip .skipcheck{border-style:solid;border-color:#9aa8b1;background:#e6ebee;color:var(--ink);font-weight:700}
+.segs i.skip{background:repeating-linear-gradient(45deg,#d5dde2 0 3px,#fff 3px 6px)}
+.item.allskip{border-left-color:#b9c7ce;background:#fafbfb}.item.allskip .itemname{color:var(--muted);text-decoration:line-through}
+.badge.skipb{background:#e6ebee;color:#55656f}
 /* ===== v9 ===== */
 .cardacts{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 .abtn{border:1px solid #cbd6dc;background:white;border-radius:999px;min-height:38px;padding:4px 14px;font-size:13px;display:inline-flex;align-items:center;gap:5px;transition:background .15s,border-color .15s,transform .1s}.abtn:hover{border-color:var(--accent)}.abtn:active{transform:scale(.96)}.abtn.del{color:#8f382e}.abtn.del:hover{border-color:#dc3c3d}
@@ -376,8 +384,8 @@ const PERSON=['単身','家族'],MODE=['機内','受託','航空便','船便'],M
 const CUR={JPY:{sym:'¥',name:'円',dec:0},USD:{sym:'$',name:'ドル',dec:2},EUR:{sym:'€',name:'ユーロ',dec:2}},CURS=Object.keys(CUR);
 const KEY='de-relocation-checklist-143-v1',UIKEY='de-relocation-checklist-ui';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SECTIONS=['prep','confirm','memo','purchase','price','qty','custom','deleted'];
-const blank=()=>({prep:{},confirm:{},memo:{},purchase:{},price:{},qty:{},custom:{},deleted:{},settings:{usd:null,eur:null}});
+const SECTIONS=['prep','skip','confirm','memo','purchase','price','qty','custom','deleted'];
+const blank=()=>({prep:{},skip:{},confirm:{},memo:{},purchase:{},price:{},qty:{},custom:{},deleted:{},settings:{usd:null,eur:null}});
 let state=blank(),storeOK=true;const F={person:'',transport:new Set(),status:'',cat:new Set()};const modeText=()=>[...F.transport].sort().map(x=>MODE[x]).join('・');const catOK=c=>!F.cat.size||F.cat.has(c);const catText=()=>[...F.cat].join('・');
 const posNum=x=>typeof x==='number'&&isFinite(x)&&x>0?x:null;const nonNeg=x=>typeof x==='number'&&isFinite(x)&&x>=0;
 function cleanCustom(x){if(!x||typeof x!=='object'||typeof x.name!=='string'||!x.name.trim()||typeof x.cat!=='string'||!x.cat.trim())return null;const tasks={};if(x.tasks&&typeof x.tasks==='object')for(const [r,q] of Object.entries(x.tasks)){const m=/^r([0-7])$/.exec(r);if(m&&typeof q==='number'&&isFinite(q)&&(q>=0||q===-1))tasks['r'+m[1]]=q}if(!Object.keys(tasks).length)return null;
@@ -429,7 +437,7 @@ function customToItem(id,c){const tasks=Object.entries(c.tasks).map(([r,q])=>({r
 function rebuildItems(){items=BASE_ITEMS.filter(i=>!state.deleted[i.id]).concat(Object.entries(state.custom).map(([id,c])=>customToItem(id,c))).sort((a,b)=>a.ord-b.ord);
  const cs=new Set(items.map(i=>i.cat));cats=[...BASE_CATS.filter(c=>cs.has(c)),...[...cs].filter(c=>!BASE_CATS.includes(c))];all=items.flatMap(i=>i.tasks.map(t=>({i,t})));for(const c of [...F.cat])if(!cs.has(c))F.cat.delete(c)}
 rebuildItems();
-function key(i,t){return i.id+'-'+t.route}const ready=(i,t)=>!!state.prep[key(i,t)];
+function key(i,t){return i.id+'-'+t.route}const ready=(i,t)=>!!state.prep[key(i,t)];const skipped=(i,t)=>!!state.skip[key(i,t)];const live=(i,t)=>!state.skip[key(i,t)];const allSkip=i=>i.tasks.every(t=>skipped(i,t));const needConf=i=>i.conditional&&!allSkip(i);
 function ratio(a,b){return b?Math.round(a/b*100):0}function pct(a,b){return b?a/b*100:0}
 function effQ(i,t){const k=key(i,t);return k in state.qty?state.qty[k]:t.q}
 function sumQ(i,ts){let s=0;for(const t of ts){const q=effQ(i,t);if(q===null)return null;s+=q}return s}
@@ -464,12 +472,12 @@ function applyFilters(scroll){smooth(()=>{updateChips();renderList();updateTop()
 function chipGroup(id,field,opts,onPick){const g=$(id);for(const [v,label,color,ct] of opts){const b=btn('chip');b.dataset.v=v;if(color){const d=el('span','dot');d.style.background=color;b.append(d)}b.append(document.createTextNode(label));if(ct!==undefined)b.append(el('span','ct',String(ct)));b.onclick=()=>onPick?onPick(v):(F[field]=(F[field]===v&&v!=='')?'':v,applyFilters(false));g.append(b)}}
 chipGroup('f-person','person',[['','両方'],['0','単身'],['1','家族']]);
 chipGroup('f-transport','transport',[['','全部'],...MODE.map((m,n)=>[String(n),m,MCOLOR[n]])],v=>{if(v==='')F.transport.clear();else if(F.transport.has(v))F.transport.delete(v);else F.transport.add(v);if(F.transport.size===MODE.length)F.transport.clear();applyFilters(false)});
-chipGroup('f-status','status',[['','すべて'],['unprepared','未準備'],['unconfirmed','条件未確認']]);
+chipGroup('f-status','status',[['','すべて'],['unprepared','未準備'],['unconfirmed','条件未確認'],['skipped','不要']]);
 function buildCatChips(){$('f-cat').replaceChildren();chipGroup('f-cat','cat',[['','全カテゴリー',null,items.length],...cats.map(c=>[c,c,null,items.filter(i=>i.cat===c).length])],v=>{if(v==='')F.cat.clear();else if(F.cat.has(v))F.cat.delete(v);else F.cat.add(v);if(F.cat.size===cats.length)F.cat.clear();applyFilters(false)});}buildCatChips();
 chipGroup('f-disp','disp',CURS.map(c=>[c,CUR[c].sym+' '+CUR[c].name]),v=>{UI.disp=v;saveUI();refreshMoney()});
 function updateChips(){for(const [id,v] of [['f-person',F.person],['f-status',F.status],['f-disp',UI.disp]])for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v===v));for(const b of $('f-transport').children)b.setAttribute('aria-pressed',String(b.dataset.v===''?!F.transport.size:F.transport.has(b.dataset.v)));for(const b of $('f-cat').children)b.setAttribute('aria-pressed',String(b.dataset.v===''?!F.cat.size:F.cat.has(b.dataset.v)));
  const w=$('ratewarn');const miss=!rate(UI.disp);w.classList.toggle('hidden',!miss);if(miss)w.textContent=`${CUR[UI.disp].name}のレートが未設定のため、円で表示しています。「⚙ 為替レート」で入力してください。`;
- const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport.size)p.push(modeText());if(F.status&&!UI.shop)p.push(F.status==='unprepared'?'未準備':'条件未確認');if(F.cat.size)p.push(catText());const s=$('search').value.trim();if(s)p.push('「'+s+'」');p.push('表示 '+CUR[UI.disp].sym);$('fsum').textContent=p.join(' ・ ')}
+ const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport.size)p.push(modeText());if(F.status&&!UI.shop)p.push({unprepared:'未準備',unconfirmed:'条件未確認',skipped:'不要'}[F.status]);if(F.cat.size)p.push(catText());const s=$('search').value.trim();if(s)p.push('「'+s+'」');p.push('表示 '+CUR[UI.disp].sym);$('fsum').textContent=p.join(' ・ ')}
 {const lg=$('legend');MODE.forEach((m,n)=>{const s=el('span');const d=el('span','dot');d.style.background=MCOLOR[n];s.append(d,m);lg.append(s)})}
 /* collapsibles */
 function setColl(wrap,tg,txt,chev,open,labels){wrap.classList.toggle('closed',!open);wrap.inert=!open;tg.setAttribute('aria-expanded',String(open));txt.textContent=open?labels[0]:labels[1];chev.textContent=open?'▲':'▼'}
@@ -480,7 +488,7 @@ function setShop(on,anim){const anchor=anim?anchorId():null;UI.shop=on;saveUI();
 $('shopbtn').onclick=()=>setShop(!UI.shop,true);
 /* top bar */
 function scopeText(){const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport.size)p.push(modeText());if(F.cat.size)p.push(catText());const s=$('search').value.trim();if(s)p.push('「'+s+'」');return p.length?p.join('・'):'全品目'}
-function updateTop(){let n=0,d=0,cn=0,cd=0;const keys=[];for(const i of items){if(!catOK(i.cat))continue;if(!textMatch(i))continue;const ts=i.tasks.filter(matches);if(!ts.length)continue;n+=ts.length;for(const t of ts){keys.push(key(i,t));if(ready(i,t))d++}if(i.conditional){cn++;if(state.confirm[i.id])cd++}}
+function updateTop(){let n=0,d=0,cn=0,cd=0;const keys=[];for(const i of items){if(!catOK(i.cat))continue;if(!textMatch(i))continue;const ts=i.tasks.filter(matches);if(!ts.length)continue;for(const t of ts){keys.push(key(i,t));if(skipped(i,t))continue;n++;if(ready(i,t))d++}if(needConf(i)){cn++;if(state.confirm[i.id])cd++}}
  const s=sumYen(keys);const parts=[document.createTextNode('表示条件：'),el('b','',scopeText())];if(s.n)parts.push(el('span','tspend',money(s.total)));
  $('tscope').replaceChildren(...parts);setBar($('tprep'),pct(d,n));$('tprepv').textContent=`${d}/${n}`;setBar($('tconf'),pct(cd,cn));$('tconfv').textContent=`${cd}/${cn}`}
 /* dashboard */
@@ -495,28 +503,28 @@ function buildDashDyn(){const m=$('matrix');m.replaceChildren();m.append(el('div
   const nn=el('div','n'),bar=el('div','bar'),sp=el('span');bar.append(sp);b.append(nn,bar);m.append(b);D.cells.push({b,nn,sp,a,r,pi,mi});
   b.onclick=()=>{const act=F.person===String(pi)&&F.transport.size===1&&F.transport.has(String(mi));F.person=act?'':String(pi);F.transport=new Set(act?[]:[String(mi)]);applyFilters(!act)}})});
  D.cats=[];const cb=$('catbars');cb.replaceChildren();for(const c of cats){const a=all.filter(({i})=>i.cat===c);const b=btn('catrow');b.append(el('span','',c));const bar=el('div','bar'),sp=el('span');bar.append(sp);const v=el('span','v');b.append(bar,v);b.onclick=()=>{const act=F.cat.has(c);if(act)F.cat.delete(c);else F.cat.add(c);if(F.cat.size===cats.length)F.cat.clear();applyFilters(!act)};cb.append(b);D.cats.push({b,sp,v,a,c})}}
-function updateDash(){const p=all.filter(({i,t})=>ready(i,t)).length,req=items.filter(i=>i.conditional),c=req.filter(i=>state.confirm[i.id]).length;
- D.rp.set(pct(p,all.length));D.rc.set(pct(c,req.length));
- $('prepared').replaceChildren(document.createTextNode(p),el('small','',' / '+all.length+' 割当'));$('confirmed').replaceChildren(document.createTextNode(c),el('small','',' / '+req.length+' 品目'));
- for(const x of D.cells){const d=x.a.filter(({i,t})=>ready(i,t)).length,act=F.person===String(x.pi)&&F.transport.size===1&&F.transport.has(String(x.mi));x.b.classList.toggle('active',act);x.b.setAttribute('aria-pressed',String(act));x.b.setAttribute('aria-label',`${routes[x.r]} 準備 ${d} / ${x.a.length}`);x.b.title=`${routes[x.r]}：準備 ${d} / ${x.a.length}（${ratio(d,x.a.length)}%）`;x.nn.replaceChildren(document.createTextNode(d),el('small','',' / '+x.a.length));setBar(x.sp,pct(d,x.a.length))}
- for(const x of D.cats){const d=x.a.filter(({i,t})=>ready(i,t)).length;x.b.classList.toggle('active',F.cat.has(x.c));x.b.setAttribute('aria-pressed',String(F.cat.has(x.c)));x.b.title=`${x.c}：準備 ${d} / ${x.a.length}（${ratio(d,x.a.length)}%）`;setBar(x.sp,pct(d,x.a.length));x.v.textContent=`${d}/${x.a.length}`}
+function updateDash(){const LA=all.filter(({i,t})=>live(i,t)),p=LA.filter(({i,t})=>ready(i,t)).length,req=items.filter(needConf),c=req.filter(i=>state.confirm[i.id]).length;
+ D.rp.set(pct(p,LA.length));D.rc.set(pct(c,req.length));
+ $('prepared').replaceChildren(document.createTextNode(p),el('small','',' / '+LA.length+' 割当'));$('confirmed').replaceChildren(document.createTextNode(c),el('small','',' / '+req.length+' 品目'));
+ for(const x of D.cells){x.L=x.a.filter(({i,t})=>live(i,t));const d=x.L.filter(({i,t})=>ready(i,t)).length,act=F.person===String(x.pi)&&F.transport.size===1&&F.transport.has(String(x.mi));x.b.classList.toggle('active',act);x.b.setAttribute('aria-pressed',String(act));x.b.setAttribute('aria-label',`${routes[x.r]} 準備 ${d} / ${x.L.length}`);x.b.title=`${routes[x.r]}：準備 ${d} / ${x.L.length}（${ratio(d,x.L.length)}%）`;x.nn.replaceChildren(document.createTextNode(d),el('small','',' / '+x.L.length));setBar(x.sp,pct(d,x.L.length))}
+ for(const x of D.cats){x.L=x.a.filter(({i,t})=>live(i,t));const d=x.L.filter(({i,t})=>ready(i,t)).length;x.b.classList.toggle('active',F.cat.has(x.c));x.b.setAttribute('aria-pressed',String(F.cat.has(x.c)));x.b.title=`${x.c}：準備 ${d} / ${x.L.length}（${ratio(d,x.L.length)}%）`;setBar(x.sp,pct(d,x.L.length));x.v.textContent=`${d}/${x.L.length}`}
  const tot=sumYen(Object.keys(state.price));$('spendtotal').textContent=money(tot.total);$('spendsub').textContent=tot.n?`${tot.n}件の入力（${CUR[dispCur()].name}表示）`:'まだ金額の入力はありません';
  MODE.forEach((m,n)=>{const s=sumYen(all.filter(({t})=>t.route%4===n).map(({i,t})=>key(i,t)));D.stack[n].style.flexGrow=s.total;D.slist[n].textContent=money(s.total)})}
 /* normal list */
 let cardMap=new Map(),catHeads=new Map();
-function catStats(c){let n=0,d=0;for(const i of items){if(i.cat!==c||!textMatch(i))continue;for(const t of i.tasks)if(matches(t)){n++;if(ready(i,t))d++}}return {n,d}}
+function catStats(c){let n=0,d=0;for(const i of items){if(i.cat!==c||!textMatch(i))continue;for(const t of i.tasks)if(matches(t)&&live(i,t)){n++;if(ready(i,t))d++}}return {n,d}}
 function updateCatHead(c){const h=catHeads.get(c);if(!h)return;const s=catStats(c);if(h.ring)h.ring.set(pct(s.d,s.n));h.stat.textContent=UI.shop?'':`${h.count}品目・準備 ${s.d}/${s.n}`}
 function cbox(label,checked,aria,onChange,cls){const l=el('label',cls);const c=el('input');c.type='checkbox';c.checked=checked;c.setAttribute('aria-label',aria);const t=el('span','t',label);c.addEventListener('change',()=>onChange(c.checked));l.append(c,t);return l}
 function afterChange(i){save();updateCardState(i);updateCatHead(i.cat);updateTop();updateDash()}
-function qtySumText(i){const parts=[];for(const [p,lab] of [['0','単身'],['1','家族']]){if(F.person!==''&&F.person!==p)continue;const ts=i.tasks.filter(t=>String(Math.floor(t.route/4))===p);if(!ts.length&&F.person==='')continue;parts.push([lab,ts.length?qty(sumQ(i,ts),i.unit):'—'])}return parts}
-function updateCardState(i){const card=cardMap.get(i.id);if(!card)return;const nReady=i.tasks.filter(t=>ready(i,t)).length,conf=!!state.confirm[i.id],confOK=!i.conditional||conf,done=nReady===i.tasks.length&&confOK;
- card.classList.toggle('complete',done);card.classList.toggle('partial',!done&&(nReady>0||(i.conditional&&conf)));
- const b=card.querySelector('.badge.st');b.className='badge st '+(done?'ok':'prog');b.textContent=done?'✓ 完了':`準備 ${nReady}/${i.tasks.length}`;
+function qtySumText(i){const parts=[];for(const [p,lab] of [['0','単身'],['1','家族']]){if(F.person!==''&&F.person!==p)continue;const ts=i.tasks.filter(t=>String(Math.floor(t.route/4))===p);if(!ts.length&&F.person==='')continue;const lv=ts.filter(t=>live(i,t));parts.push([lab,!ts.length?'—':!lv.length?'不要':qty(sumQ(i,lv),i.unit)])}return parts}
+function updateCardState(i){const card=cardMap.get(i.id);if(!card)return;const LT=i.tasks.filter(t=>live(i,t)),nReady=LT.filter(t=>ready(i,t)).length,conf=!!state.confirm[i.id],none=!LT.length,confOK=!needConf(i)||conf,done=!none&&nReady===LT.length&&confOK;
+ card.classList.toggle('complete',done);card.classList.toggle('allskip',none);card.classList.toggle('partial',!done&&!none&&(nReady>0||(i.conditional&&conf)));
+ const b=card.querySelector('.badge.st');b.className='badge st '+(none?'skipb':done?'ok':'prog');b.textContent=none?'不要':done?'✓ 完了':`準備 ${nReady}/${LT.length}`+(LT.length<i.tasks.length?`（不要 ${i.tasks.length-LT.length}）`:'');
  const s=sumYen(i.tasks.map(t=>key(i,t))),mb=card.querySelector('.badge.money');mb.textContent=s.n?money(s.total):'';mb.classList.toggle('hidden',!s.n);
  const qs=card.querySelector('.qtysum');qs.replaceChildren();qtySumText(i).forEach(([l,v],n)=>{if(n)qs.append(' ／ ');qs.append(l+' ',el('b','',v))});
  const cl=card.querySelector('.confirm');if(cl){cl.classList.toggle('on',conf);cl.querySelector('.t').textContent=conf?'条件確認済':'⚠ 条件確認'}
- card.querySelectorAll('.segs i').forEach((sg,n)=>{const t=i.tasks[n],r=ready(i,t);sg.classList.toggle('on',r);sg.title=routes[t.route]+(r?'：準備済':'：未準備')});
- card.querySelectorAll('.task').forEach(t=>{const k=t.dataset.k;t.classList.toggle('done',!!state.prep[k]);const ch=t.querySelector('.convh'),p=state.price[k];ch.textContent=p!==undefined&&dispCur()!=='JPY'?'≈ '+money(p):''})}
+ card.querySelectorAll('.segs i').forEach((sg,n)=>{const t=i.tasks[n],r=ready(i,t);const sk=skipped(i,t);sg.classList.toggle('on',r&&!sk);sg.classList.toggle('skip',sk);sg.title=routes[t.route]+(sk?'：不要':r?'：準備済':'：未準備')});
+ card.querySelectorAll('.task').forEach(t=>{const k=t.dataset.k;t.classList.toggle('done',!!state.prep[k]&&!state.skip[k]);t.classList.toggle('skip',!!state.skip[k]);t.querySelector('.bigcheck input').checked=!!state.prep[k];t.querySelector('.skipcheck input').checked=!!state.skip[k];const ch=t.querySelector('.convh'),p=state.price[k];ch.textContent=p!==undefined&&dispCur()!=='JPY'?'≈ '+money(p):''})}
 function buildTask(i,t){const k=key(i,t),task=el('div','task');task.dataset.k=k;task.style.setProperty('--c',MCOLOR[t.route%4]);
  const r1=el('div','trow'),lbl=el('div','tlabel');const d=el('span','dot');d.style.background=MCOLOR[t.route%4];lbl.append(d,el('span','who',PERSON[Math.floor(t.route/4)]),el('b','',MODE[t.route%4]));
  const qin=el('div','qin'),qi=el('input');qi.type='number';qi.min='0';qi.step='any';qi.inputMode='decimal';qi.setAttribute('aria-label',i.name+' '+routes[t.route]+' 数量（'+i.unit+'）');const ev=effQ(i,t);qi.value=ev===null?'':String(ev);qi.placeholder='要確定';qin.append(qi,el('span','u',i.unit));r1.append(lbl,qin);
@@ -529,8 +537,9 @@ function buildTask(i,t){const k=key(i,t),task=el('div','task');task.dataset.k=k;
  const p=state.price[k];if(p!==undefined)am.value=String(p);const ap=el('span','amt-print',p!==undefined?fmtC(p,'JPY'):'');yen.append(am);task._ap=ap;
  am.addEventListener('input',()=>{const v=am.value.trim(),n=Number(v);if(v===''||!isFinite(n)||n<0)delete state.price[k];else state.price[k]=n;ap.textContent=state.price[k]!==undefined?fmtC(n,'JPY'):'';afterChange(i)});
  const fr2=el('div','fr');fr2.append(el('span','convh'),yen,ap);fm.append(el('span','flabel','金額（円）'),fr2);
- const ck=cbox('準備済',ready(i,t),i.name+' '+routes[t.route]+' 準備済',v=>{state.prep[k]=v;afterChange(i)},'bigcheck');
- task.append(r1,qdef,fd,fm,ck);return task}
+ const ck=cbox('準備済',ready(i,t),i.name+' '+routes[t.route]+' 準備済',v=>{state.prep[k]=v;if(v)delete state.skip[k];afterChange(i)},'bigcheck');
+ const sk=cbox('不要',skipped(i,t),i.name+' '+routes[t.route]+' 不要',v=>{state.skip[k]=v;if(v)state.prep[k]=false;afterChange(i)},'skipcheck');
+ const ta=el('div','tacts');ta.append(sk,ck);task.append(r1,qdef,fd,fm,ta);return task}
 function buildCard(i,ts){const card=el('article','item');card.dataset.id=i.id;
  const head=el('div','itemhead'),left=el('div','ihl');const nm=el('div','itemname');nm.append(i.custom?el('span','num new','追加'):el('span','num',String(i.id).padStart(3,'0')),document.createTextNode(i.name));
  const bd=el('div','badges');bd.append(el('span','badge st'),el('span','badge money hidden'));left.append(nm,el('div','qtysum'),bd);head.append(left);
@@ -543,8 +552,8 @@ function buildCard(i,ts){const card=el('article','item');card.dataset.id=i.id;
  cardMap.set(i.id,card);updateCardState(i);return card}
 function renderNormal(root){let visible=0,taskCount=0;const st=F.status;
  for(const c of cats){if(!catOK(c))continue;const section=el('section','catsec');let count=0;
-  for(const i of items){if(i.cat!==c||!textMatch(i))continue;if(st==='unconfirmed'&&(!i.conditional||state.confirm[i.id]))continue;
-   const ts=i.tasks.filter(t=>matches(t)&&(st!=='unprepared'||!ready(i,t)));if(!ts.length)continue;count++;visible++;taskCount+=ts.length;section.append(buildCard(i,ts))}
+  for(const i of items){if(i.cat!==c||!textMatch(i))continue;if(st==='unconfirmed'&&(!needConf(i)||state.confirm[i.id]))continue;
+   const ts=i.tasks.filter(t=>matches(t)&&(st!=='unprepared'||(!ready(i,t)&&live(i,t)))&&(st!=='skipped'||skipped(i,t)));if(!ts.length)continue;count++;visible++;taskCount+=ts.length;section.append(buildCard(i,ts))}
   if(count){const h=el('div','category');const ring=makeRing(30,'var(--accent)'),stat=el('span','muted');const ca=btn('abtn catadd','＋ 追加');ca.setAttribute('aria-label',c+' に項目を追加');ca.onclick=()=>openAdd(c);h.append(ring.el,el('h2','',c),stat,ca);section.prepend(h);root.append(section);catHeads.set(c,{ring,stat,count});updateCatHead(c)}}
  $('count').textContent=`表示：${visible} / ${items.length}品目・${taskCount}輸送割当`+(st?'（チェックした行は、絞り込みを変えるまで表示されたままです）':'');
  if(!visible)root.append(el('div','empty','条件に一致する品目はありません。'))}
@@ -561,7 +570,7 @@ function shopRow(i,keys,isDone){const row=el('div','srow'+(isDone?' done':''));r
 function updateShopCount(){const rows=[...document.querySelectorAll('#list .srow')],left=rows.filter(r=>!r.classList.contains('done')).length;$('count').textContent=`買うもの：残り ${left}品目`+(rows.length-left?`（今チェックした ${rows.length-left}品目は、表示を切り替えるまでここに残ります）`:'')}
 function renderShop(root){const done=[];let n=0;
  for(const c of cats){if(!catOK(c))continue;const sec=el('section','shopcat');let cnt=0;
-  for(const i of items){if(i.cat!==c||!textMatch(i))continue;const ts=scopeTasks(i);if(!ts.length)continue;const rem=ts.filter(t=>!ready(i,t));
+  for(const i of items){if(i.cat!==c||!textMatch(i))continue;const ts=scopeTasks(i).filter(t=>live(i,t));if(!ts.length)continue;const rem=ts.filter(t=>!ready(i,t));
    if(rem.length){sec.append(shopRow(i,rem.map(t=>key(i,t)),false));cnt++;n++}else done.push([i,ts.map(t=>key(i,t))])}
   if(cnt){const h=el('h2');h.append(el('span','',c),el('span','',cnt+'品目'));sec.prepend(h);root.append(sec)}}
  if(!n)root.append(el('div','shopempty','🎉 この条件で買うものはありません'));
@@ -596,7 +605,7 @@ const ROUTE_LABEL=(r)=>PERSON[Math.floor(r/4)]+'・'+MODE[r%4];
 function newId(){let id=Date.now();while(state.custom[id]||items.some(i=>i.id===id))id++;return id}
 function afterStructure(focusId){rebuildItems();buildCatChips();buildDashDyn();updateHeadline();smooth(()=>{renderAll();if(focusId!=null){const c=document.querySelector(`article.item[data-id="${focusId}"]`);if(c){const off=document.querySelector('.topbar').offsetHeight+8;window.scrollTo({top:c.getBoundingClientRect().top+scrollY-off,behavior:'instant'});c.classList.add('flash')}}})}
 function toast(msg,undoFn){const host=$('toastHost');host.replaceChildren();const t=el('div','toast');t.setAttribute('role','status');t.append(el('span','',msg));if(undoFn){const b=btn('','元に戻す');b.onclick=()=>{host.replaceChildren();undoFn()};t.append(b)}host.append(t);clearTimeout(toast.t);toast.t=setTimeout(()=>host.replaceChildren(),7000)}
-function cleanupKeys(i){for(const t of i.tasks){const k=key(i,t);for(const sec of ['prep','purchase','price','qty'])delete state[sec][k]}delete state.confirm[i.id];delete state.memo[i.id]}
+function cleanupKeys(i){for(const t of i.tasks){const k=key(i,t);for(const sec of ['prep','skip','purchase','price','qty'])delete state[sec][k]}delete state.confirm[i.id];delete state.memo[i.id]}
 function deleteItem(i){if(!confirm(`「${i.name}」を削除しますか？\n同期している家族の端末からも消えます。`))return;const snap=clone(state);
  if(i.custom)delete state.custom[i.id];else state.deleted[i.id]=true;cleanupKeys(i);save();afterStructure(null);
  toast(`「${i.name}」を削除しました`,()=>{state=snap;save();afterStructure(i.id)})}
@@ -644,7 +653,7 @@ $('backup').onclick=()=>{const blob=new Blob([JSON.stringify({version:6,...state
 let pending=null;
 $('restore').onclick=()=>$('file').click();
 $('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;pending=normalize(JSON.parse(await f.text()));const n=o=>Object.keys(o).length;const ul=el('ul');
- for(const [l,v] of [['準備済',Object.values(pending.prep).filter(Boolean).length],['条件確認済',Object.values(pending.confirm).filter(Boolean).length],['数量の変更',n(pending.qty)],['購入日',n(pending.purchase)],['金額',n(pending.price)],['メモ',Object.values(pending.memo).filter(Boolean).length]])ul.append(el('li','',`${l}：${v}件`));
+ for(const [l,v] of [['準備済',Object.values(pending.prep).filter(Boolean).length],['不要',Object.values(pending.skip).filter(Boolean).length],['条件確認済',Object.values(pending.confirm).filter(Boolean).length],['数量の変更',n(pending.qty)],['購入日',n(pending.purchase)],['金額',n(pending.price)],['メモ',Object.values(pending.memo).filter(Boolean).length]])ul.append(el('li','',`${l}：${v}件`));
  $('impSummary').replaceChildren(el('p','muted',`「${f.name}」の内容`),ul);$('impDlg').showModal()}catch(e){alert('保存データを読み込めませんでした。JSON形式のエクスポートファイルを選んでください。')}finally{$('file').value=''}};
 $('impDlg').addEventListener('close',()=>{const v=$('impDlg').returnValue;if(!pending||(v!=='replace'&&v!=='merge')){pending=null;return}
  if(v==='replace')state=pending;else{for(const k of SECTIONS)Object.assign(state[k],pending[k]);const s=pending.settings;if(s.usd)state.settings.usd=s.usd;if(s.eur)state.settings.eur=s.eur}
