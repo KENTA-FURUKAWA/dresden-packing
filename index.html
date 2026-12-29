@@ -236,7 +236,7 @@ details.sdone{margin-top:22px}details.sdone summary{cursor:pointer;font-size:14p
 <div id="fwrap" class="collapse"><div><div class="filters">
 <div class="fl">検索</div><div class="searchrow"><input type="search" id="search" placeholder="品目を検索（例：味噌）" aria-label="品目検索"><button class="clear" id="clear">絞り込み解除</button></div>
 <div class="fl">渡航区分</div><div class="chips" id="f-person" role="group" aria-label="渡航区分"></div>
-<div class="fl">輸送手段</div><div class="chips" id="f-transport" role="group" aria-label="輸送手段"></div>
+<div class="fl">輸送手段<br><span style="font-weight:400;font-size:11px">複数選択可</span></div><div class="chips" id="f-transport" role="group" aria-label="輸送手段"></div>
 <div class="fl statusrow">状態</div><div class="chips statusrow" id="f-status" role="group" aria-label="状態"></div>
 <div class="fl">カテゴリー<br><span style="font-weight:400;font-size:11px">複数選択可</span></div><div class="chips" id="f-cat" role="group" aria-label="カテゴリー"></div>
 <div class="fl">表示通貨</div><div class="chips" id="f-disp" role="group" aria-label="金額の表示通貨"></div>
@@ -378,7 +378,7 @@ const KEY='de-relocation-checklist-143-v1',UIKEY='de-relocation-checklist-ui';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SECTIONS=['prep','confirm','memo','purchase','price','qty','custom','deleted'];
 const blank=()=>({prep:{},confirm:{},memo:{},purchase:{},price:{},qty:{},custom:{},deleted:{},settings:{usd:null,eur:null}});
-let state=blank(),storeOK=true;const F={person:'',transport:'',status:'',cat:new Set()};const catOK=c=>!F.cat.size||F.cat.has(c);const catText=()=>[...F.cat].join('・');
+let state=blank(),storeOK=true;const F={person:'',transport:new Set(),status:'',cat:new Set()};const modeText=()=>[...F.transport].sort().map(x=>MODE[x]).join('・');const catOK=c=>!F.cat.size||F.cat.has(c);const catText=()=>[...F.cat].join('・');
 const posNum=x=>typeof x==='number'&&isFinite(x)&&x>0?x:null;const nonNeg=x=>typeof x==='number'&&isFinite(x)&&x>=0;
 function cleanCustom(x){if(!x||typeof x!=='object'||typeof x.name!=='string'||!x.name.trim()||typeof x.cat!=='string'||!x.cat.trim())return null;const tasks={};if(x.tasks&&typeof x.tasks==='object')for(const [r,q] of Object.entries(x.tasks)){const m=/^r([0-7])$/.exec(r);if(m&&typeof q==='number'&&isFinite(q)&&(q>=0||q===-1))tasks['r'+m[1]]=q}if(!Object.keys(tasks).length)return null;
  return {name:x.name.trim().slice(0,80),cat:x.cat.trim().slice(0,40),unit:typeof x.unit==='string'?x.unit.slice(0,10):'個',rule:typeof x.rule==='string'&&RULES[x.rule]?x.rule:'一般用品',note:typeof x.note==='string'?x.note.slice(0,500):'',ord:typeof x.ord==='number'&&isFinite(x.ord)?x.ord:9e9,tasks}}
@@ -434,7 +434,7 @@ function ratio(a,b){return b?Math.round(a/b*100):0}function pct(a,b){return b?a/
 function effQ(i,t){const k=key(i,t);return k in state.qty?state.qty[k]:t.q}
 function sumQ(i,ts){let s=0;for(const t of ts){const q=effQ(i,t);if(q===null)return null;s+=q}return s}
 function qty(q,u){return q===null?'要確定':(+q.toFixed(3)).toLocaleString('ja-JP')+u}
-function matches(t){return (F.person===''||String(Math.floor(t.route/4))===F.person)&&(F.transport===''||String(t.route%4)===F.transport)}
+function matches(t){return (F.person===''||String(Math.floor(t.route/4))===F.person)&&(!F.transport.size||F.transport.has(String(t.route%4)))}
 function textMatch(i){const s=$('search').value.trim().toLowerCase();return !s||(i.name+' '+i.cat+' '+i.note).toLowerCase().includes(s)}
 /* money: input is always JPY; display currency chosen in filters */
 function rate(c){return c==='JPY'?1:c==='USD'?state.settings.usd:state.settings.eur}
@@ -463,13 +463,13 @@ function applyFilters(scroll){smooth(()=>{updateChips();renderList();updateTop()
 /* chips */
 function chipGroup(id,field,opts,onPick){const g=$(id);for(const [v,label,color,ct] of opts){const b=btn('chip');b.dataset.v=v;if(color){const d=el('span','dot');d.style.background=color;b.append(d)}b.append(document.createTextNode(label));if(ct!==undefined)b.append(el('span','ct',String(ct)));b.onclick=()=>onPick?onPick(v):(F[field]=(F[field]===v&&v!=='')?'':v,applyFilters(false));g.append(b)}}
 chipGroup('f-person','person',[['','両方'],['0','単身'],['1','家族']]);
-chipGroup('f-transport','transport',[['','全部'],...MODE.map((m,n)=>[String(n),m,MCOLOR[n]])]);
+chipGroup('f-transport','transport',[['','全部'],...MODE.map((m,n)=>[String(n),m,MCOLOR[n]])],v=>{if(v==='')F.transport.clear();else if(F.transport.has(v))F.transport.delete(v);else F.transport.add(v);if(F.transport.size===MODE.length)F.transport.clear();applyFilters(false)});
 chipGroup('f-status','status',[['','すべて'],['unprepared','未準備'],['unconfirmed','条件未確認']]);
 function buildCatChips(){$('f-cat').replaceChildren();chipGroup('f-cat','cat',[['','全カテゴリー',null,items.length],...cats.map(c=>[c,c,null,items.filter(i=>i.cat===c).length])],v=>{if(v==='')F.cat.clear();else if(F.cat.has(v))F.cat.delete(v);else F.cat.add(v);if(F.cat.size===cats.length)F.cat.clear();applyFilters(false)});}buildCatChips();
 chipGroup('f-disp','disp',CURS.map(c=>[c,CUR[c].sym+' '+CUR[c].name]),v=>{UI.disp=v;saveUI();refreshMoney()});
-function updateChips(){for(const [id,v] of [['f-person',F.person],['f-transport',F.transport],['f-status',F.status],['f-disp',UI.disp]])for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v===v));for(const b of $('f-cat').children)b.setAttribute('aria-pressed',String(b.dataset.v===''?!F.cat.size:F.cat.has(b.dataset.v)));
+function updateChips(){for(const [id,v] of [['f-person',F.person],['f-status',F.status],['f-disp',UI.disp]])for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v===v));for(const b of $('f-transport').children)b.setAttribute('aria-pressed',String(b.dataset.v===''?!F.transport.size:F.transport.has(b.dataset.v)));for(const b of $('f-cat').children)b.setAttribute('aria-pressed',String(b.dataset.v===''?!F.cat.size:F.cat.has(b.dataset.v)));
  const w=$('ratewarn');const miss=!rate(UI.disp);w.classList.toggle('hidden',!miss);if(miss)w.textContent=`${CUR[UI.disp].name}のレートが未設定のため、円で表示しています。「⚙ 為替レート」で入力してください。`;
- const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport!=='')p.push(MODE[F.transport]);if(F.status&&!UI.shop)p.push(F.status==='unprepared'?'未準備':'条件未確認');if(F.cat.size)p.push(catText());const s=$('search').value.trim();if(s)p.push('「'+s+'」');p.push('表示 '+CUR[UI.disp].sym);$('fsum').textContent=p.join(' ・ ')}
+ const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport.size)p.push(modeText());if(F.status&&!UI.shop)p.push(F.status==='unprepared'?'未準備':'条件未確認');if(F.cat.size)p.push(catText());const s=$('search').value.trim();if(s)p.push('「'+s+'」');p.push('表示 '+CUR[UI.disp].sym);$('fsum').textContent=p.join(' ・ ')}
 {const lg=$('legend');MODE.forEach((m,n)=>{const s=el('span');const d=el('span','dot');d.style.background=MCOLOR[n];s.append(d,m);lg.append(s)})}
 /* collapsibles */
 function setColl(wrap,tg,txt,chev,open,labels){wrap.classList.toggle('closed',!open);wrap.inert=!open;tg.setAttribute('aria-expanded',String(open));txt.textContent=open?labels[0]:labels[1];chev.textContent=open?'▲':'▼'}
@@ -479,7 +479,7 @@ $('dashtoggle').onclick=()=>{setDash(UI.dash!=='open');saveUI()};$('ftoggle').on
 function setShop(on,anim){const anchor=anim?anchorId():null;UI.shop=on;saveUI();const f=()=>{document.body.classList.toggle('shop',on);$('shopbtn').setAttribute('aria-pressed',String(on));$('shopbtn').textContent=on?'✕ 通常表示':'🛒 買い出し';$('title').textContent=on?'🛒 買い出しリスト':'ドイツ赴任｜持参品チェックリスト';applyHead();renderAll();if(anim)scrollToItem(anchor)};anim?smooth(f):f()}
 $('shopbtn').onclick=()=>setShop(!UI.shop,true);
 /* top bar */
-function scopeText(){const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport!=='')p.push(MODE[F.transport]);if(F.cat.size)p.push(catText());const s=$('search').value.trim();if(s)p.push('「'+s+'」');return p.length?p.join('・'):'全品目'}
+function scopeText(){const p=[];if(F.person!=='')p.push(PERSON[F.person]);if(F.transport.size)p.push(modeText());if(F.cat.size)p.push(catText());const s=$('search').value.trim();if(s)p.push('「'+s+'」');return p.length?p.join('・'):'全品目'}
 function updateTop(){let n=0,d=0,cn=0,cd=0;const keys=[];for(const i of items){if(!catOK(i.cat))continue;if(!textMatch(i))continue;const ts=i.tasks.filter(matches);if(!ts.length)continue;n+=ts.length;for(const t of ts){keys.push(key(i,t));if(ready(i,t))d++}if(i.conditional){cn++;if(state.confirm[i.id])cd++}}
  const s=sumYen(keys);const parts=[document.createTextNode('表示条件：'),el('b','',scopeText())];if(s.n)parts.push(el('span','tspend',money(s.total)));
  $('tscope').replaceChildren(...parts);setBar($('tprep'),pct(d,n));$('tprepv').textContent=`${d}/${n}`;setBar($('tconf'),pct(cd,cn));$('tconfv').textContent=`${cd}/${cn}`}
@@ -493,12 +493,12 @@ function buildDashDyn(){const m=$('matrix');m.replaceChildren();m.append(el('div
  PERSON.forEach((pp,pi)=>{m.append(el('div','mh row',pp));MODE.forEach((x,mi)=>{const r=pi*4+mi,a=all.filter(({t})=>t.route===r);const b=btn('cell');b.style.setProperty('--c',MCOLOR[mi]);
   if(!a.length){b.disabled=true;b.textContent='割当なし';m.append(b);return}
   const nn=el('div','n'),bar=el('div','bar'),sp=el('span');bar.append(sp);b.append(nn,bar);m.append(b);D.cells.push({b,nn,sp,a,r,pi,mi});
-  b.onclick=()=>{const act=F.person===String(pi)&&F.transport===String(mi);F.person=act?'':String(pi);F.transport=act?'':String(mi);applyFilters(!act)}})});
+  b.onclick=()=>{const act=F.person===String(pi)&&F.transport.size===1&&F.transport.has(String(mi));F.person=act?'':String(pi);F.transport=new Set(act?[]:[String(mi)]);applyFilters(!act)}})});
  D.cats=[];const cb=$('catbars');cb.replaceChildren();for(const c of cats){const a=all.filter(({i})=>i.cat===c);const b=btn('catrow');b.append(el('span','',c));const bar=el('div','bar'),sp=el('span');bar.append(sp);const v=el('span','v');b.append(bar,v);b.onclick=()=>{const act=F.cat.has(c);if(act)F.cat.delete(c);else F.cat.add(c);if(F.cat.size===cats.length)F.cat.clear();applyFilters(!act)};cb.append(b);D.cats.push({b,sp,v,a,c})}}
 function updateDash(){const p=all.filter(({i,t})=>ready(i,t)).length,req=items.filter(i=>i.conditional),c=req.filter(i=>state.confirm[i.id]).length;
  D.rp.set(pct(p,all.length));D.rc.set(pct(c,req.length));
  $('prepared').replaceChildren(document.createTextNode(p),el('small','',' / '+all.length+' 割当'));$('confirmed').replaceChildren(document.createTextNode(c),el('small','',' / '+req.length+' 品目'));
- for(const x of D.cells){const d=x.a.filter(({i,t})=>ready(i,t)).length,act=F.person===String(x.pi)&&F.transport===String(x.mi);x.b.classList.toggle('active',act);x.b.setAttribute('aria-pressed',String(act));x.b.setAttribute('aria-label',`${routes[x.r]} 準備 ${d} / ${x.a.length}`);x.b.title=`${routes[x.r]}：準備 ${d} / ${x.a.length}（${ratio(d,x.a.length)}%）`;x.nn.replaceChildren(document.createTextNode(d),el('small','',' / '+x.a.length));setBar(x.sp,pct(d,x.a.length))}
+ for(const x of D.cells){const d=x.a.filter(({i,t})=>ready(i,t)).length,act=F.person===String(x.pi)&&F.transport.size===1&&F.transport.has(String(x.mi));x.b.classList.toggle('active',act);x.b.setAttribute('aria-pressed',String(act));x.b.setAttribute('aria-label',`${routes[x.r]} 準備 ${d} / ${x.a.length}`);x.b.title=`${routes[x.r]}：準備 ${d} / ${x.a.length}（${ratio(d,x.a.length)}%）`;x.nn.replaceChildren(document.createTextNode(d),el('small','',' / '+x.a.length));setBar(x.sp,pct(d,x.a.length))}
  for(const x of D.cats){const d=x.a.filter(({i,t})=>ready(i,t)).length;x.b.classList.toggle('active',F.cat.has(x.c));x.b.setAttribute('aria-pressed',String(F.cat.has(x.c)));x.b.title=`${x.c}：準備 ${d} / ${x.a.length}（${ratio(d,x.a.length)}%）`;setBar(x.sp,pct(d,x.a.length));x.v.textContent=`${d}/${x.a.length}`}
  const tot=sumYen(Object.keys(state.price));$('spendtotal').textContent=money(tot.total);$('spendsub').textContent=tot.n?`${tot.n}件の入力（${CUR[dispCur()].name}表示）`:'まだ金額の入力はありません';
  MODE.forEach((m,n)=>{const s=sumYen(all.filter(({t})=>t.route%4===n).map(({i,t})=>key(i,t)));D.stack[n].style.flexGrow=s.total;D.slist[n].textContent=money(s.total)})}
@@ -553,7 +553,7 @@ function scopeTasks(i){return i.tasks.filter(matches)}
 function shopRow(i,keys,isDone){const row=el('div','srow'+(isDone?' done':''));row.dataset.id=i.id;row._keys=keys;
  const tasks=keys.map(k=>i.tasks.find(t=>key(i,t)===k));const total=sumQ(i,tasks);
  const info=el('div','sinfo');info.append(el('div','sname',i.name));
- const br=tasks.map(t=>(F.person===''?PERSON[Math.floor(t.route/4)]+'・':'')+MODE[t.route%4]+' '+qty(effQ(i,t),i.unit)).join(' ／ ');if(tasks.length>1||F.person===''||F.transport==='')info.append(el('div','sbreak',br));
+ const br=tasks.map(t=>(F.person===''?PERSON[Math.floor(t.route/4)]+'・':'')+MODE[t.route%4]+' '+qty(effQ(i,t),i.unit)).join(' ／ ');if(tasks.length>1||F.person===''||F.transport.size!==1)info.append(el('div','sbreak',br));
  const q=el('div','sqty'+(total===null?' unknown':''));if(total===null)q.textContent='要確定';else{q.append((+total.toFixed(3)).toLocaleString('ja-JP'),el('small','',i.unit))}
  const b=btn('sbtn','✓');b.setAttribute('aria-pressed',String(isDone));b.setAttribute('aria-label',i.name+' 購入済');
  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';const td=todayStr();for(const k of keys){state.prep[k]=on;if(on&&!state.purchase[k])setDate(k,td,true)}b.setAttribute('aria-pressed',String(on));row.classList.toggle('done',on);save();updateTop();updateDash();updateShopCount()};
@@ -583,7 +583,7 @@ function refreshFromRemote(){const ae=document.activeElement;const byId=new Map(
 function renderAll(){updateChips();renderList();updateTop();updateDash()}
 function refreshMoney(){updateChips();for(const i of items)updateCardState(i);updateTop();updateDash()}
 let sTimer;$('search').addEventListener('input',()=>{clearTimeout(sTimer);sTimer=setTimeout(renderAll,150)});
-$('clear').onclick=()=>{$('search').value='';F.person=F.transport=F.status='';F.cat.clear();applyFilters(false)};
+$('clear').onclick=()=>{$('search').value='';F.person=F.status='';F.transport.clear();F.cat.clear();applyFilters(false)};
 
 /* rules */
 function openRules(){const d=$('rulesDlg');if(!d.open)d.showModal();$('rulesBody').scrollTop=0}
